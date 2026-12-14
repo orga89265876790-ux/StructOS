@@ -3539,6 +3539,10 @@ table.commercial-proposal-labor-table.is-compact-proposal-table td:nth-last-chil
 }
 
 :root[data-theme="light"] .dashboard-app {
-  background: linear-gradient(145deg, #bdcfe3, #d0ddeb 46%, #bbcee3);
+  background:
+    radial-gradient(ellipse 75% 520px at 12% 0%, #edf5ff 0%, transparent 85%),
+    linear-gradient(125deg, #d6e5ff, #c8dfff 52%, #dce2ff);
   --muted: #40536e;
+  --shadow: 0 2px 5px rgba(29, 61, 119, .05), 0 12px 30px rgba(29, 61, 119, .10);
 }
+:root[data-theme="light"] .dashboard-app::before { opacity: .06; }
