@@ -2715,3 +2715,13 @@ html[data-theme="dark"] .refresh-button { color: var(--text); background: rgba(1
   .refresh-button { flex-basis: 30px; width: 30px; height: 30px; padding: 5px; }
   .topbar { flex-wrap: wrap; gap: 6px; }
 }
+
+/* Keep light cards distinct from the page behind them. */
+html[data-theme="light"],
+html[data-theme="light"] body {
+  background: #adbed3;
+}
+html[data-theme="light"] .site-shell {
+  background: linear-gradient(152deg, #c2d2e5, #d0ddeb 48%, #bdcfe3);
+  --muted: #40536e;
+}

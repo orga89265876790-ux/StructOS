@@ -3537,3 +3537,8 @@ table.commercial-proposal-labor-table.is-compact-proposal-table td:nth-last-chil
   .project-section-assistant h3 { font-size: 18px; }
   .project-section-assistant form button { width: 100%; }
 }
+
+:root[data-theme="light"] .dashboard-app {
+  background: linear-gradient(145deg, #bdcfe3, #d0ddeb 46%, #bbcee3);
+  --muted: #40536e;
+}
