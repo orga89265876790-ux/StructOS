@@ -1356,7 +1356,6 @@ const BUILDER_PASSPORT_KEY = 'structos-builder-passport-v1';
 const STRUCTOS_CONNECTIONS_KEY = 'structos-connections-v1';
 const STRUCTOS_DOCUMENT_BRAND = Object.freeze({ name: 'StructOS', made: 'Сделано на StructOS', site: 'www.structOS.ru', slogan: 'Единый Строительный Интеллект в России №1' });
 const BOTTOM_MENU_STATE_KEY = 'structos-bottom-menu-open-v1';
-const PROJECT_CARD_STATE_KEY = 'structos-project-card-state-v1';
 const ACTIVITY_KEY = 'structos-construction-activity-v1';
 const FIRST_ACTIVITY_KEY = 'structos-first-activity-v1';
 const PENDING_TRANSFER_KEY = 'structos-pending-transfer-v1';
@@ -1862,10 +1861,7 @@ function loadObjectRegistry() {
 
 let objectRegistry = loadObjectRegistry();
 let commercialProposalRecords = loadCommercialProposalRecords();
-let collapsedProjectIds = new Set((() => {
-  const stored = readStoredJSON(PROJECT_CARD_STATE_KEY, []);
-  return Array.isArray(stored) ? stored.map(String) : [];
-})());
+const expandedProjectIds = new Set();
 const selectedProjectVersionIds = new Map();
 const visibleProjectComparisons = new Set();
 const expandedProjectComparisons = new Set();
@@ -3080,6 +3076,7 @@ function setPanel(name) {
   }
   const projectPanels = ['proposals', 'proposal-detail', 'project-analysis', 'detailed-project-detail', 'contract-review', 'analysis-detail'];
   const next = ['home', 'projects', ...projectPanels, 'space', 'games', 'objects', 'cashflow', 'profile', 'passport', 'timesheet2'].includes(requestedPanel) ? requestedPanel : 'home';
+  if (next === 'projects' && $('[data-panel="projects"]')?.hidden) expandedProjectIds.clear();
   $('[data-dashboard]').classList.toggle('is-space-mode', next === 'space');
   if (next !== 'space') {
     $('[data-space-toolbar]').hidden = true;
@@ -7402,15 +7399,11 @@ function myProjectStatusKey(object) {
   return 'uploaded';
 }
 
-function saveCollapsedProjectIds() {
-  localStorage.setItem(PROJECT_CARD_STATE_KEY, JSON.stringify([...collapsedProjectIds]));
-}
-
 function toggleMyProjectCard(id) {
-  if (collapsedProjectIds.has(id)) collapsedProjectIds.delete(id);
-  else collapsedProjectIds.add(id);
-  saveCollapsedProjectIds();
+  if (expandedProjectIds.has(id)) expandedProjectIds.delete(id);
+  else expandedProjectIds.add(id);
   renderMyProjects();
+  $$('[data-toggle-my-project]').find(button => button.dataset.toggleMyProject === id)?.focus({ preventScroll: true });
 }
 
 function deleteProjectObject(id) {
@@ -7424,8 +7417,7 @@ function deleteProjectObject(id) {
       if (file && selectedFiles[kind] && sameFileMetadata(selectedFiles[kind], file)) selectedFiles[kind] = null;
     });
     objectRegistry = objectRegistry.filter((item) => item.id !== id);
-    collapsedProjectIds.delete(id);
-    saveCollapsedProjectIds();
+    expandedProjectIds.delete(id);
     saveObjects();
     saveUploads();
     renderAnalysisCards();
@@ -7534,10 +7526,10 @@ function myProjectMarkup(object) {
   const updatedAt = projectLastUpdatedAt(object);
   const statusKey = myProjectStatusKey(object);
   const projectSection = projectSectionFor(object);
-  const collapsed = collapsedProjectIds.has(object.id);
-  const documents = Object.keys(uploadRules).map((kind) => myProjectDocumentGroupMarkup(object, kind)).join('');
+  const collapsed = !expandedProjectIds.has(object.id);
+  const documents = collapsed ? '' : Object.keys(uploadRules).map((kind) => myProjectDocumentGroupMarkup(object, kind)).join('');
   const toggleLabel = tr(collapsed ? 'expandProject' : 'collapseProject');
-  return `<article class="my-project-card is-${escapeHtml(object.status)}${collapsed ? ' is-collapsed' : ''}" data-my-project="${escapeHtml(object.id)}"><header><button class="my-project-object-open" type="button" data-toggle-my-project="${escapeHtml(object.id)}" aria-expanded="${String(!collapsed)}" aria-label="${escapeHtml(toggleLabel)}"><span class="my-project-mark" aria-hidden="true">▰</span><span><small>STRUCTOS OBJECT</small><h2>${escapeHtml(object.name)}</h2><em class="my-project-section-name">${escapeHtml(tr('projectNameStep'))}: ${escapeHtml(projectSection)}</em><span class="my-project-badges"><b>${escapeHtml(tr('fullCycleObject'))}</b><b class="is-${escapeHtml(object.status)}">${escapeHtml(tr(statusKey))}</b></span></span><i aria-hidden="true">⌄</i></button><div class="my-project-card-actions"><button class="outline-button" type="button" data-open-project-object="${escapeHtml(object.id)}">${escapeHtml(tr('openDocument'))}</button><button class="outline-button my-project-rename-section-button" type="button" data-my-project-rename-section="${escapeHtml(object.id)}">✎ ${escapeHtml(tr('projectNameStep'))}</button><button class="my-project-delete-button" type="button" data-delete-project="${escapeHtml(object.id)}">${escapeHtml(tr('deleteProject'))}</button></div></header><div class="my-project-card-content"${collapsed ? ' hidden' : ''}><div class="my-project-documents">${documents}</div><footer><span>${escapeHtml(tr('lastProjectUpdate'))}: ${escapeHtml(formatObjectDate(updatedAt))}</span><span>${escapeHtml(tr('memoryUsed'))}: ${escapeHtml(formatStorage(usedBytes))}</span></footer></div></article>`;
+  return `<article class="my-project-card is-${escapeHtml(object.status)}${collapsed ? ' is-collapsed' : ''}" data-my-project="${escapeHtml(object.id)}"><header><button class="my-project-object-open" type="button" data-toggle-my-project="${escapeHtml(object.id)}" aria-expanded="${String(!collapsed)}" aria-label="${escapeHtml(toggleLabel)}"><span class="my-project-mark" aria-hidden="true">▰</span><span><small>STRUCTOS OBJECT</small><h2>${escapeHtml(object.name)}</h2><em class="my-project-section-name">${escapeHtml(tr('projectNameStep'))}: ${escapeHtml(projectSection)}</em><span class="my-project-badges"><b>${escapeHtml(tr('fullCycleObject'))}</b><b class="is-${escapeHtml(object.status)}">${escapeHtml(tr(statusKey))}</b></span></span><i aria-hidden="true">⌄</i></button><div class="my-project-card-actions"${collapsed ? ' hidden style="display:none"' : ''}><button class="outline-button" type="button" data-open-project-object="${escapeHtml(object.id)}">${escapeHtml(tr('openDocument'))}</button><button class="outline-button my-project-rename-section-button" type="button" data-my-project-rename-section="${escapeHtml(object.id)}">✎ ${escapeHtml(tr('projectNameStep'))}</button><button class="my-project-delete-button" type="button" data-delete-project="${escapeHtml(object.id)}">${escapeHtml(tr('deleteProject'))}</button></div></header><div class="my-project-card-content"${collapsed ? ' hidden' : ''}><div class="my-project-documents">${documents}</div><footer><span>${escapeHtml(tr('lastProjectUpdate'))}: ${escapeHtml(formatObjectDate(updatedAt))}</span><span>${escapeHtml(tr('memoryUsed'))}: ${escapeHtml(formatStorage(usedBytes))}</span></footer></div></article>`;
 }
 
 function renderMyProjects() {
@@ -10612,7 +10604,7 @@ function isDemoAccount() {
 async function pushRegistration() {
   const current = await navigator.serviceWorker.getRegistration();
   if (current) return current;
-  return navigator.serviceWorker.register('./sw.js?v=120', { updateViaCache: 'none' });
+  return navigator.serviceWorker.register('./sw.js?v=121', { updateViaCache: 'none' });
 }
 
 async function pushNotificationState() {
@@ -10849,7 +10841,7 @@ async function collectOfflineSyncCategory(category) {
       invitedObjects,
       objectOrder: unifiedObjectOrder,
       currentUploads: selectedFiles,
-      collapsedProjectIds: [...collapsedProjectIds].sort(),
+      collapsedProjectIds: objectRegistry.map(({ id }) => id).filter(id => !expandedProjectIds.has(id)).sort(),
       detailedProjects: readStoredJSON('structos-detailed-project-records', []),
       projectNotes: createProjectNotesStore(localStorage, projectNotebookOwner).all(),
       projectSheetQuestions: loadProjectSheetQuestions().filter((item) => !item.ownerId || item.ownerId === projectNotebookOwner)
