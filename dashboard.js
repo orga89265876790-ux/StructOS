@@ -2087,7 +2087,7 @@ function encodePassportPayload(payload) {
 function publicPassportUrl() {
   const url = new URL('./passport.html', window.location.href);
   const compactPhoto = builderPassport.visibleFields.photo && personData.photo.length < 60000 ? personData.photo : '';
-  const payload = { version: 1, name: personFullName(), id: currentId, photo: compactPhoto, entries: passportPublicEntries(), updatedAt: new Date().toISOString() };
+  const payload = { version: 1, name: ['lastName', 'firstName', 'patronymic'].filter(key => builderPassport.visibleFields[key]).map(key => personData[key]).filter(Boolean).join(' ') || tr('builderPassport'), id: builderPassport.visibleFields.id ? currentId : '—', photo: compactPhoto, entries: passportPublicEntries(), updatedAt: new Date().toISOString() };
   url.hash = `p=${encodePassportPayload(payload)}`;
   return url.href;
 }
@@ -2100,13 +2100,63 @@ async function sharePassport() {
     return;
   }
   const url = publicPassportUrl();
-  if (navigator.share) {
-    try { await navigator.share({ title: `${tr('builderPassport')} · ${personFullName()}`, text: `StructOS ID ${currentId}`, url }); return; }
-    catch (error) { if (error?.name === 'AbortError') return; }
+  const ru = language === 'RU';
+  const dialog = document.createElement('dialog');
+  dialog.setAttribute('aria-label', tr('sharePassport'));
+  dialog.style.cssText = 'box-sizing:border-box;width:min(92vw,410px);max-height:88dvh;overflow:auto;background:var(--surface,#fff);color:var(--text,#102445);border:1px solid #87a8d84d;border-radius:20px;padding:20px;box-shadow:0 12px 64px #071b5566;margin:auto';
+  const title = document.createElement('strong');
+  title.textContent = tr('sharePassport');
+  const close = document.createElement('button');
+  close.type = 'button';
+  close.textContent = '×';
+  close.setAttribute('aria-label', ru ? 'Закрыть' : 'Close');
+  close.style.cssText = 'float:right;font-size:24px;color:inherit;background:transparent;border:0;cursor:pointer';
+  close.onclick = () => dialog.close();
+  const note = document.createElement('p');
+  note.style.cssText = 'font-size:14px;line-height:1.45;margin:14px 0';
+  note.textContent = ru ? 'Ссылка содержит копию выбранных данных. Её можно переслать. Изменения в паспорте не обновят отправленную копию.' : 'The link contains a snapshot of the selected data. It can be forwarded. Later edits will not change this copy.';
+  dialog.append(close, title, note);
+  function option(label, action) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'outline-button';
+    button.style.cssText = 'display:block;width:100%;margin-top:8px;min-height:44px;text-align:center;cursor:pointer';
+    button.textContent = label;
+    button.onclick = action;
+    dialog.append(button);
   }
-  try { await navigator.clipboard.writeText(url); }
-  catch { const input = document.createElement('input'); input.value = url; document.body.append(input); input.select(); document.execCommand('copy'); input.remove(); }
-  showToast(tr('passportLinkCopied'));
+  const open = target => window.open(target, '_blank', 'noopener,noreferrer');
+  const encoded = encodeURIComponent(url);
+  option(ru ? 'Предпросмотр' : 'Preview', () => open(url));
+  option('MAX', () => open('https://max.ru/:share?text=' + encoded));
+  option('Telegram', () => open('https://t.me/share/url?url=' + encoded));
+  option(ru ? 'ВКонтакте' : 'VK', () => open('https://vk.com/share.php?url=' + encoded));
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  if (navigator.share) option(ru ? 'Другие приложения' : 'Other apps', async () => {
+    try { await navigator.share({ title: tr('builderPassport'), url }); dialog.close(); }
+    catch (error) { if (error.name !== 'AbortError') status.textContent = ru ? 'Скопируйте ссылку вручную.' : 'Copy the link manually.'; }
+  });
+  option(ru ? 'Скопировать ссылку' : 'Copy link', async () => {
+    try { await navigator.clipboard.writeText(url); status.textContent = tr('passportLinkCopied'); }
+    catch {
+      let input = dialog.querySelector('textarea');
+      if (!input) {
+        input = document.createElement('textarea');
+        input.readOnly = true;
+        input.value = url;
+        input.style.width = '100%';
+        dialog.append(input);
+      }
+      input.focus();
+      input.select();
+      status.textContent = ru ? 'Скопируйте выделенную ссылку.' : 'Copy the selected link.';
+    }
+  });
+  dialog.append(status);
+  dialog.addEventListener('close', () => dialog.remove(), { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
 }
 
 function resumeInformationRows() {
@@ -2551,6 +2601,7 @@ function passportEditorMarkup() {
     <section class="passport-form-section passport-professions-section"><header><div><span class="eyebrow">STRUCTOS PROFESSION</span><h2>${tr('professions')}</h2><p>${tr('professionDirectoryHint')}</p></div></header><div class="passport-professions">${builderPassport.professions.map(passportProfessionMarkup).join('')}</div><button class="outline-button" type="button" data-add-profession>＋ ${tr('addProfession')}</button></section>
     ${passportSkillsMarkup()}
     <button class="primary-button passport-save-button" type="submit">${tr('savePassport')}</button>
+    <button class="outline-button" type="button" style="width:100%;min-height:46px" data-share-passport>${tr('sharePassport')}</button>
   </form>`;
 }
 
@@ -2666,7 +2717,7 @@ function renderPassportEditor() {
   $$('[data-remove-skill]', form).forEach((button) => button.addEventListener('click', () => { builderPassport.skills.splice(Number(button.dataset.removeSkill), 1); saveIdentityState(false); renderPassportEditor(); }));
   $('[data-copy-passport-id]', form)?.addEventListener('click', copyId);
   $('[data-share-resume]', form)?.addEventListener('click', shareResume);
-  $('[data-share-passport]', form)?.addEventListener('click', sharePassport);
+  $$('[data-share-passport]', form).forEach(button => button.addEventListener('click', sharePassport));
   $('[data-passport-important-toggle]', form)?.addEventListener('click', () => { passportImportantExpanded = !passportImportantExpanded; renderPassportEditor(); });
   $$('[data-passport-important]', form).forEach((input) => input.addEventListener('change', () => {
     builderPassport.important[input.dataset.passportImportant] = input.checked;
