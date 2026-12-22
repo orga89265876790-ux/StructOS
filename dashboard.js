@@ -1,3 +1,4 @@
+import { personalRoleCopy, roleFields, roleSummary, loadRoles, bindRoleFields, confirmRoles } from './personal-roles.js';
 import { mountTimesheet2 } from './timesheet2.js';
 import { timesheetSnapshot } from './timesheet.js';
 import { supabaseConfig } from './auth-config.js';
@@ -1323,6 +1324,8 @@ const CABINET_WELCOME_PROFILES = Object.freeze({
   aggregator: { roleKey: 'cabinetWelcomeAggregatorRole', phraseKeys: ['cabinetWelcomeUserOne', 'cabinetWelcomeUserTwo', 'cabinetWelcomeUserThree'] }
 });
 
+for (const [locale, labels] of Object.entries(personalRoleCopy)) Object.assign(copy[locale], labels);
+
 let language = copy[localStorage.getItem('structos-language')] ? localStorage.getItem('structos-language') : 'RU';
 let currentId = '4 820 197';
 let authClient = null;
@@ -2052,6 +2055,7 @@ function passportPublicEntries() {
   const schedule = [preferredSchedule, builderPassport.nightShifts ? tr('nightShifts') : '', builderPassport.callFrom || builderPassport.callTo ? `${tr('bestCallTime')}: ${builderPassport.callFrom || '—'}–${builderPassport.callTo || '—'}` : ''].filter(Boolean).join(' · ');
   const values = {
     id: currentId,
+    activityRoles: roleSummary(personData.activityRoles, tr),
     lastName: personData.lastName,
     firstName: personData.firstName,
     patronymic: personData.patronymic,
@@ -2073,7 +2077,7 @@ function passportPublicEntries() {
     skills: builderPassport.skills.join(', '),
     workLocations: locations
   };
-  const labels = { id: 'structosId', lastName: 'surname', firstName: 'givenName', patronymic: 'patronymic', birthDate: 'birthDate', maritalStatus: 'maritalStatus', nationality: 'nationality', citizenship: 'citizenship', businessTrips: 'businessTrips', patent: 'patentAvailable', workPermit: 'workPermitAvailable', residenceCountry: 'permanentResidence', residenceCity: 'residenceCity', nearestMetro: 'nearestMetro', phone: 'contactPhone', email: 'contactEmail', messengers: 'activeMessengers', schedule: 'preferredSchedule', professions: 'professions', skills: 'skills', workLocations: 'workGeography' };
+  const labels = { id: 'structosId', activityRoles: 'activityRoles', lastName: 'surname', firstName: 'givenName', patronymic: 'patronymic', birthDate: 'birthDate', maritalStatus: 'maritalStatus', nationality: 'nationality', citizenship: 'citizenship', businessTrips: 'businessTrips', patent: 'patentAvailable', workPermit: 'workPermitAvailable', residenceCountry: 'permanentResidence', residenceCity: 'residenceCity', nearestMetro: 'nearestMetro', phone: 'contactPhone', email: 'contactEmail', messengers: 'activeMessengers', schedule: 'preferredSchedule', professions: 'professions', skills: 'skills', workLocations: 'workGeography' };
   return Object.entries(labels).filter(([key]) => builderPassport.visibleFields[key] && values[key]).map(([key, label]) => ({ label: tr(label), value: String(values[key]) }));
 }
 
@@ -2235,6 +2239,7 @@ function splitAuthName(fullName) {
 }
 
 function seedIdentityFromAuth(fullName, metadata = {}) {
+  personData.activityRoles = loadRoles(projectNotebookOwner, metadata, readStoredJSON);
   authSeedName = String(fullName || '').trim();
   if (!personData.firstName && !personData.lastName && authSeedName) Object.assign(personData, splitAuthName(authSeedName));
   if (!profileData.phone && metadata.phone) profileData.phone = String(metadata.phone).slice(0, 60);
@@ -2298,11 +2303,15 @@ async function syncIdentityToAccount() {
     localStorage.setItem(DEMO_SESSION_KEY, JSON.stringify(demoSession));
   }
   if (!authClient) return;
-  const data = { full_name: personFullName() };
+  const data = { full_name: personFullName(), activity_roles: personData.activityRoles };
   if (profileData.phone) data.phone = profileData.phone;
   if (profileData.city) data.city = profileData.city;
   if (profileData.profession) data.primary_profession = profileData.profession;
-  try { await authClient.auth.updateUser({ data }); }
+  try {
+    const { error } = await authClient.auth.updateUser({ data });
+    if (error) throw error;
+    confirmRoles(projectNotebookOwner, data.activity_roles, localStorage);
+  }
   catch (error) { console.warn('StructOS profile sync is unavailable:', error); }
 }
 
@@ -2561,7 +2570,7 @@ function passportYesNoMarkup(key, label) {
 }
 
 function passportVisibilityMarkup() {
-  const labels = { photo: 'photo', id: 'structosId', lastName: 'surname', firstName: 'givenName', patronymic: 'patronymic', birthDate: 'birthDate', maritalStatus: 'maritalStatus', nationality: 'nationality', citizenship: 'citizenship', businessTrips: 'businessTrips', patent: 'patentAvailable', workPermit: 'workPermitAvailable', residenceCountry: 'permanentResidence', residenceCity: 'residenceCity', nearestMetro: 'nearestMetro', phone: 'contactPhone', email: 'contactEmail', messengers: 'activeMessengers', schedule: 'preferredSchedule', professions: 'professions', skills: 'skills', workLocations: 'workGeography' };
+  const labels = { photo: 'photo', id: 'structosId', activityRoles: 'activityRoles', lastName: 'surname', firstName: 'givenName', patronymic: 'patronymic', birthDate: 'birthDate', maritalStatus: 'maritalStatus', nationality: 'nationality', citizenship: 'citizenship', businessTrips: 'businessTrips', patent: 'patentAvailable', workPermit: 'workPermitAvailable', residenceCountry: 'permanentResidence', residenceCity: 'residenceCity', nearestMetro: 'nearestMetro', phone: 'contactPhone', email: 'contactEmail', messengers: 'activeMessengers', schedule: 'preferredSchedule', professions: 'professions', skills: 'skills', workLocations: 'workGeography' };
   return passportVisibilityKeys.map((key) => `<label class="passport-visible-field"><input type="checkbox" data-passport-visible="${key}"${builderPassport.visibleFields[key] ? ' checked' : ''} /><span>✓</span><strong>${tr(labels[key])}</strong></label>`).join('');
 }
 
@@ -2580,6 +2589,7 @@ function passportEditorMarkup() {
       <header><div><span class="eyebrow">STRUCTOS IDENTITY</span><h2>${tr('personalData')}</h2></div></header>
       ${passportPhotoMarkup()}
       ${passportIdActionsMarkup()}
+      ${roleFields(personData.activityRoles, tr)}
       <div class="passport-fields-grid">
         ${passportInputCard('lastName', tr('surname'), `<input type="text" maxlength="80" autocomplete="family-name" data-person-field="lastName" value="${escapeHtml(personData.lastName)}" />`)}
         ${passportInputCard('firstName', tr('givenName'), `<input type="text" maxlength="80" autocomplete="given-name" data-person-field="firstName" value="${escapeHtml(personData.firstName)}" />`)}
@@ -2650,11 +2660,17 @@ function openPassportScheduleDialog() {
   });
 }
 
+function updateActivityRoles(roles) {
+  personData.activityRoles = roles;
+  saveIdentityState(false);
+}
+
 function renderPassportEditor() {
   const rootElement = $('[data-passport-editor]');
   if (!rootElement) return;
   rootElement.innerHTML = passportEditorMarkup();
   const form = $('[data-passport-form]', rootElement);
+  bindRoleFields(form, projectNotebookOwner, updateActivityRoles);
   $$('[data-person-field]', form).forEach((input) => input.addEventListener('input', () => {
     personData[input.dataset.personField] = input.value.slice(0, 100);
     if (input.dataset.personField === 'citizenship') updateForeignDocumentVisibility(form);
@@ -2753,7 +2769,9 @@ function renderPassportEditor() {
 function profileEditorMarkup() {
   return `<div class="profile-edit-form" data-profile-edit-form>
     ${passportPhotoMarkup(false)}
-    <section><h3>${tr('personalData')}</h3><p>${tr('personalDataMirrorHint')}</p><div class="profile-edit-grid">
+    <section><h3>${tr('personalData')}</h3><p>${tr('personalDataMirrorHint')}</p>
+      ${roleFields(personData.activityRoles, tr)}
+      <div class="profile-edit-grid">
       <label><span>${tr('surname')}</span><input type="text" maxlength="80" data-person-field="lastName" value="${escapeHtml(personData.lastName)}" /></label>
       <label><span>${tr('givenName')}</span><input type="text" maxlength="80" data-person-field="firstName" value="${escapeHtml(personData.firstName)}" /></label>
       <label><span>${tr('patronymic')}</span><input type="text" maxlength="80" data-person-field="patronymic" value="${escapeHtml(personData.patronymic)}" /></label>
@@ -2775,6 +2793,7 @@ function profileEditorMarkup() {
 function openProfileEditor() {
   showDialog(tr('profileEditorTitle'), tr('profileEditorHint'), profileEditorMarkup());
   const scope = $('[data-dialog-content]');
+  bindRoleFields(scope, projectNotebookOwner, updateActivityRoles);
   $$('[data-person-field]', scope).forEach((input) => input.addEventListener('input', () => {
     personData[input.dataset.personField] = input.value.slice(0, 100);
     if (input.dataset.personField === 'birthDate') $('[data-person-age]', scope).value = fullYears(input.value);
@@ -2812,6 +2831,7 @@ function renderProfilePersonalData() {
   if (!container) return;
   const rows = [
     [tr('fullName'), [personData.lastName, personData.firstName, personData.patronymic].filter(Boolean).join(' ')],
+    [tr('activityRoles'), roleSummary(personData.activityRoles, tr)],
     [tr('birthDate'), profileDateOfBirthValue()],
     [tr('maritalStatus'), personData.maritalStatus ? tr(`${personData.maritalStatus}Status`) : ''],
     [tr('nationality'), personData.nationality],
@@ -3306,7 +3326,7 @@ const cityDirectoryAliases = {
 };
 const nationalityDirectoryAliases = { RU: ['Россиянин', 'Россиянка', 'Русская'], KG: ['Киргиз', 'Киргизка', 'Кыргызка'], TJ: ['Таджичка'], UZ: ['Узбечка'], KZ: ['Казашка'], BY: ['Белоруска', 'Белорусский'], UA: ['Украинка'] };
 
-const passportVisibilityKeys = ['photo', 'id', 'lastName', 'firstName', 'patronymic', 'birthDate', 'maritalStatus', 'nationality', 'citizenship', 'businessTrips', 'patent', 'workPermit', 'residenceCountry', 'residenceCity', 'nearestMetro', 'phone', 'email', 'messengers', 'schedule', 'professions', 'skills', 'workLocations'];
+const passportVisibilityKeys = ['photo', 'id', 'activityRoles', 'lastName', 'firstName', 'patronymic', 'birthDate', 'maritalStatus', 'nationality', 'citizenship', 'businessTrips', 'patent', 'workPermit', 'residenceCountry', 'residenceCity', 'nearestMetro', 'phone', 'email', 'messengers', 'schedule', 'professions', 'skills', 'workLocations'];
 
 function defaultPassportVisibility() {
   return Object.fromEntries(passportVisibilityKeys.map((key) => [key, true]));
@@ -3315,6 +3335,7 @@ function defaultPassportVisibility() {
 function loadPersonData() {
   const saved = readStoredJSON(PERSON_DATA_KEY, {});
   return {
+    activityRoles: [],
     photo: typeof saved.photo === 'string' ? saved.photo : '',
     lastName: String(saved.lastName || '').slice(0, 80),
     firstName: String(saved.firstName || '').slice(0, 80),
@@ -3338,7 +3359,7 @@ function loadBuilderPassport() {
   const visibleFields = Object.fromEntries(passportVisibilityKeys.map((key) => [key,
     typeof saved.visibleFields?.[key] === 'boolean'
       ? saved.visibleFields[key]
-      : saved.privacy?.[key]?.public !== false && saved.privacy?.[key]?.link !== false
+      : key !== 'activityRoles' && saved.privacy?.[key]?.public !== false && saved.privacy?.[key]?.link !== false
   ]));
   const workLocations = Array.isArray(saved.workLocations) ? saved.workLocations.filter(Boolean).slice(0, 12).map((item) => ({ id: String(item.id || `place-${Date.now()}-${Math.random().toString(16).slice(2)}`), country: String(item.country || '').slice(0, 100), city: String(item.city || '').slice(0, 100) })) : [];
   const professions = Array.isArray(saved.professions) ? saved.professions.filter(Boolean).slice(0, 50).map((item) => ({ id: String(item.id || `profession-${Date.now()}-${Math.random().toString(16).slice(2)}`), name: String(item.name || '').slice(0, 140), experience: Math.max(0, Math.min(70, Number(item.experience) || 0)) })) : [];

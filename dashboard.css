@@ -3546,3 +3546,30 @@ table.commercial-proposal-labor-table.is-compact-proposal-table td:nth-last-chil
   --shadow: 0 2px 5px rgba(29, 61, 119, .05), 0 12px 30px rgba(29, 61, 119, .10);
 }
 :root[data-theme="light"] .dashboard-app::before { opacity: .06; }
+
+.personal-roles {
+  min-inline-size: 0;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+.personal-roles legend { padding: 0; color: var(--text); font-size: 14px; font-weight: 700; }
+.personal-roles p { margin: 4px 0 9px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.personal-roles > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 132px), 1fr)); gap: 8px; }
+.personal-roles label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 9px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.personal-roles input { margin: 0; flex: none; width: 18px; height: 18px; accent-color: var(--blue); cursor: pointer; }
+.personal-roles label:has(:checked) { border-color: var(--line-strong); background: color-mix(in srgb, var(--blue) 12%, var(--surface)); }
+.personal-roles label:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
