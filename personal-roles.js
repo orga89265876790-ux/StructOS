@@ -3,18 +3,22 @@ const roles = ['customer', 'executor', 'supplier'];
 
 export const personalRoleCopy = {
   RU: {
+    structosTgChannel: 'TG канал', structosMaxChannel: 'MAX канал',
     activityRoles: 'Кем вы являетесь?', roleHint: 'Можно выбрать один или несколько вариантов',
     activity_customer: 'Заказчик', activity_executor: 'Исполнитель', activity_supplier: 'Поставщик'
   },
   EN: {
+    structosTgChannel: 'TG channel', structosMaxChannel: 'MAX channel',
     activityRoles: 'What is your role?', roleHint: 'Select one or more options',
     activity_customer: 'Customer', activity_executor: 'Contractor', activity_supplier: 'Supplier'
   },
   KY: {
+    structosTgChannel: 'TG каналы', structosMaxChannel: 'MAX каналы',
     activityRoles: 'Сиз кимсиз?', roleHint: 'Бир же бир нече вариантты тандасаңыз болот',
     activity_customer: 'Буюртмачы', activity_executor: 'Аткаруучу', activity_supplier: 'Жеткирүүчү'
   },
   TJ: {
+    structosTgChannel: 'Канали TG', structosMaxChannel: 'Канали MAX',
     activityRoles: 'Шумо кистед?', roleHint: 'Як ё якчанд вариантро интихоб карда метавонед',
     activity_customer: 'Фармоишгар', activity_executor: 'Иҷрокунанда', activity_supplier: 'Таъминкунанда'
   }
@@ -55,7 +59,22 @@ export function confirmRoles(owner, values, storage) {
   if (storage.getItem(key) === JSON.stringify(values)) storage.removeItem(key);
 }
 
+// Reuse the profile's channel links, including their destinations and icons.
+function addChannelLinks(scope) {
+  const source = document.querySelector('[data-structos-channels]');
+  const fields = scope.querySelector('.personal-roles');
+  if (!source || !fields || scope.querySelector('.personal-channels')) return;
+  const links = source.cloneNode(true);
+  links.removeAttribute('data-structos-channels');
+  links.classList.add('personal-channels');
+  for (const link of links.querySelectorAll('a')) {
+    link.removeAttribute('aria-label');
+  }
+  fields.after(links);
+}
+
 export function bindRoleFields(scope, owner, onChange) {
+  addChannelLinks(scope);
   const inputs = [...scope.querySelectorAll('[data-activity-role]')];
   function update() {
     const selected = normalizeRoles(inputs.filter(input => input.checked).map(input => input.value));

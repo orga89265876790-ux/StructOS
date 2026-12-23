@@ -43,3 +43,19 @@ test('drafts are isolated and a late server response cannot remove newer choices
   confirmRoles('one', roles, api);
   assert.equal(storage.size, 0);
 });
+
+test('both personal data forms use the official StructOS channels in TG, MAX order', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const html = await readFile(new URL('../dashboard.html', import.meta.url), 'utf8');
+  const links = html.match(/<div [^>]*data-structos-channels>([\s\S]*?)<\/div>/)[1];
+  const anchors = [...links.matchAll(/<a ([^>]+)>[\s\S]*?<strong data-i18n="([^"]+)">([^<]+)<\/strong>/g)];
+  assert.deepEqual(anchors.map(([, attrs]) => attrs.match(/href="([^"]+)"/)[1]),
+    ['https://t.me/structOS', 'https://max.ru/channel_StructOS']);
+  assert.deepEqual(anchors.map(([, , key]) => tr(key)), ['TG канал', 'MAX канал']);
+  for (const [, attrs, key, label] of anchors) {
+    assert.match(attrs, /target="_blank"/);
+    assert.match(attrs, /rel="noopener noreferrer"/);
+    assert.equal(label, tr(key));
+    for (const locale of Object.values(personalRoleCopy)) assert.ok(locale[key]);
+  }
+});

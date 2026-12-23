@@ -1,4 +1,4 @@
-const CACHE_NAME = 'structos-offline-v122';
+const CACHE_NAME = 'structos-offline-v123';
 const CORE_PAGES = ['./', './dashboard.html', './passport.html', './login.html', './manifest.webmanifest'];
 const OPTIONAL_SOURCE_ASSETS = [
   './dashboard.js',
