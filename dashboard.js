@@ -339,10 +339,10 @@ Object.assign(copy.EN, {
 });
 Object.assign(copy.KY, { connections: 'StructOS менен байланыштыруу', connectionsHint: 'Тармактарды жана байланыштарды бир StructOS профилине кошуңуз.', notSpecified: 'Көрсөтүлгөн эмес', editPersonalData: 'Жеке маалыматтарды өзгөртүү', accountReward: '+150 бонус', rewardOnce: 'Бир жолу гана', linkAccount: 'Байлоо', linkedAccount: 'Байланган', mergeAccounts: 'Аккаунттарды бириктирүү', inDevelopment: 'Иштелип жатат' });
 Object.assign(copy.TJ, { connections: 'Пайваст кардан ба StructOS', connectionsHint: 'Шабакаҳо ва тамосҳоро ба як профили StructOS пайваст кунед.', notSpecified: 'Нишон дода нашудааст', editPersonalData: 'Тағйири маълумоти шахсӣ', accountReward: '+150 бонус', rewardOnce: 'Танҳо як бор', linkAccount: 'Пайваст кардан', linkedAccount: 'Пайваст шуд', mergeAccounts: 'Якҷо кардани аккаунтҳо', inDevelopment: 'Дар таҳия' });
-Object.assign(copy.RU, { demoVersion: 'Демо-версия', executorPlan: 'Исполнитель', supplierPlan: 'Поставщик', aggregatorPlan: 'Агрегатор', choosePlan: 'Выберите тариф и подписку', planSelectionHint: 'Выбор сохраняется в профиле и определяет доступные возможности кабинета.', currentPlan: 'Выбран', planSelected: 'Тариф и подписка сохранены', moneyBalance: 'Денежный баланс', bonusBalance: 'Бонусный баланс', financeHubHint: 'Управляйте денежным балансом, бонусами и историей операций в одном месте.', financeHistoryHint: 'Нажмите на нужный баланс, чтобы открыть его историю.', newBonusRulesHint: 'Новые способы получения бонусов будут добавляться в этот список.' });
-Object.assign(copy.EN, { demoVersion: 'Demo version', executorPlan: 'Contractor', supplierPlan: 'Supplier', aggregatorPlan: 'Aggregator', choosePlan: 'Choose a plan and subscription', planSelectionHint: 'Your selection is saved in the profile and controls the available workspace features.', currentPlan: 'Selected', planSelected: 'Plan and subscription saved', moneyBalance: 'Money balance', bonusBalance: 'Bonus balance', financeHubHint: 'Manage your money balance, bonuses, and transaction history in one place.', financeHistoryHint: 'Select a balance to open its history.', newBonusRulesHint: 'New ways to earn bonuses will be added to this list.' });
-Object.assign(copy.KY, { demoVersion: 'Демо-версия', executorPlan: 'Аткаруучу', supplierPlan: 'Жеткирүүчү', aggregatorPlan: 'Агрегатор', choosePlan: 'Тарифти жана жазылууну тандаңыз', planSelectionHint: 'Тандоо профилде сакталат жана кабинеттин жеткиликтүү мүмкүнчүлүктөрүн аныктайт.', currentPlan: 'Тандалды', planSelected: 'Тариф жана жазылуу сакталды', moneyBalance: 'Акча балансы', bonusBalance: 'Бонус балансы', financeHubHint: 'Акча балансын, бонустарды жана операциялар тарыхын бир жерден башкарыңыз.', financeHistoryHint: 'Тарыхын ачуу үчүн керектүү балансты басыңыз.', newBonusRulesHint: 'Бонус алуунун жаңы жолдору ушул тизмеге кошулат.' });
-Object.assign(copy.TJ, { demoVersion: 'Демо-версия', executorPlan: 'Иҷрокунанда', supplierPlan: 'Таъминкунанда', aggregatorPlan: 'Агрегатор', choosePlan: 'Тариф ва обунаро интихоб кунед', planSelectionHint: 'Интихоб дар профил нигоҳ дошта шуда, имкониятҳои дастрасро муайян мекунад.', currentPlan: 'Интихоб шуд', planSelected: 'Тариф ва обуна нигоҳ дошта шуд', moneyBalance: 'Тавозуни пулӣ', bonusBalance: 'Тавозуни бонусӣ', financeHubHint: 'Тавозуни пулӣ, бонусҳо ва таърихи амалиётро дар як ҷо идора кунед.', financeHistoryHint: 'Барои кушодани таърих тавозуни лозимиро интихоб кунед.', newBonusRulesHint: 'Роҳҳои нави гирифтани бонусҳо ба ин рӯйхат илова мешаванд.' });
+Object.assign(copy.RU, { demoVersion: 'Демо версия', executorPlan: 'Исполнитель', aggregatorPlan: 'Агрегатор (в разработке)', choosePlan: 'Выберите тариф и подписку', planSelectionHint: 'Выбор сохраняется в профиле и определяет доступные возможности кабинета.', currentPlan: 'Выбран', planSelected: 'Тариф и подписка сохранены', moneyBalance: 'Денежный баланс', bonusBalance: 'Бонусный баланс', financeHubHint: 'Управляйте денежным балансом, бонусами и историей операций в одном месте.', financeHistoryHint: 'Нажмите на нужный баланс, чтобы открыть его историю.', newBonusRulesHint: 'Новые способы получения бонусов будут добавляться в этот список.' });
+Object.assign(copy.EN, { demoVersion: 'Demo version', executorPlan: 'Contractor', aggregatorPlan: 'Aggregator (in development)', choosePlan: 'Choose a plan and subscription', planSelectionHint: 'Your selection is saved in the profile and controls the available workspace features.', currentPlan: 'Selected', planSelected: 'Plan and subscription saved', moneyBalance: 'Money balance', bonusBalance: 'Bonus balance', financeHubHint: 'Manage your money balance, bonuses, and transaction history in one place.', financeHistoryHint: 'Select a balance to open its history.', newBonusRulesHint: 'New ways to earn bonuses will be added to this list.' });
+Object.assign(copy.KY, { demoVersion: 'Демо-версия', executorPlan: 'Аткаруучу', aggregatorPlan: 'Агрегатор (иштелип жатат)', choosePlan: 'Тарифти жана жазылууну тандаңыз', planSelectionHint: 'Тандоо профилде сакталат жана кабинеттин жеткиликтүү мүмкүнчүлүктөрүн аныктайт.', currentPlan: 'Тандалды', planSelected: 'Тариф жана жазылуу сакталды', moneyBalance: 'Акча балансы', bonusBalance: 'Бонус балансы', financeHubHint: 'Акча балансын, бонустарды жана операциялар тарыхын бир жерден башкарыңыз.', financeHistoryHint: 'Тарыхын ачуу үчүн керектүү балансты басыңыз.', newBonusRulesHint: 'Бонус алуунун жаңы жолдору ушул тизмеге кошулат.' });
+Object.assign(copy.TJ, { demoVersion: 'Демо-версия', executorPlan: 'Иҷрокунанда', aggregatorPlan: 'Агрегатор (дар таҳия)', choosePlan: 'Тариф ва обунаро интихоб кунед', planSelectionHint: 'Интихоб дар профил нигоҳ дошта шуда, имкониятҳои дастрасро муайян мекунад.', currentPlan: 'Интихоб шуд', planSelected: 'Тариф ва обуна нигоҳ дошта шуд', moneyBalance: 'Тавозуни пулӣ', bonusBalance: 'Тавозуни бонусӣ', financeHubHint: 'Тавозуни пулӣ, бонусҳо ва таърихи амалиётро дар як ҷо идора кунед.', financeHistoryHint: 'Барои кушодани таърих тавозуни лозимиро интихоб кунед.', newBonusRulesHint: 'Роҳҳои нави гирифтани бонусҳо ба ин рӯйхат илова мешаванд.' });
 Object.assign(copy.RU, { editedReportSaved: 'Новая редакция отчёта сохранена', deletePreviousReportQuestion: 'Удалить предыдущий отчёт?', deletePreviousReport: 'Да, удалить предыдущий', keepBothReports: 'Нет, оставить оба', previousReportDeleted: 'Новая редакция сохранена, предыдущий отчёт удалён', bothReportVersionsSaved: 'Оба отчёта сохранены в истории' });
 Object.assign(copy.EN, { editedReportSaved: 'New report revision saved', deletePreviousReportQuestion: 'Delete the previous report?', deletePreviousReport: 'Yes, delete previous', keepBothReports: 'No, keep both', previousReportDeleted: 'New revision saved and the previous report deleted', bothReportVersionsSaved: 'Both reports were saved in history' });
 Object.assign(copy.KY, { editedReportSaved: 'Отчёттун жаңы редакциясы сакталды', deletePreviousReportQuestion: 'Мурунку отчёт өчүрүлсүнбү?', deletePreviousReport: 'Ооба, мурункусун өчүрүү', keepBothReports: 'Жок, экөөнү тең калтыруу', previousReportDeleted: 'Жаңы редакция сакталды, мурунку отчёт өчүрүлдү', bothReportVersionsSaved: 'Эки отчёт тең тарыхта сакталды' });
@@ -1438,12 +1438,12 @@ const finance = loadFinance();
 
 const profilePlans = [
   { key: 'demo', labelKey: 'demoVersion' },
-  { key: 'user', labelKey: 'userTariff' },
+  { key: 'user', labelKey: 'activity_customer' },
   { key: 'executor', labelKey: 'executorPlan' },
-  { key: 'supplier', labelKey: 'supplierPlan' },
   { key: 'aggregator', labelKey: 'aggregatorPlan' }
 ];
-let profilePlan = profilePlans.some((plan) => plan.key === localStorage.getItem(PROFILE_PLAN_KEY)) ? localStorage.getItem(PROFILE_PLAN_KEY) : 'user';
+// Keep a retired plan's stored ID until its owner chooses another plan.
+let profilePlan = localStorage.getItem(PROFILE_PLAN_KEY) || 'user';
 
 const structosConnectionProviders = [
   { key: 'yandex', labelKey: 'yandexAccount', icon: 'Я', className: 'is-yandex' },
@@ -2990,12 +2990,9 @@ function awardGameWin(game) {
   showToast(tr('gameRewardToast'));
 }
 
-function currentProfilePlan() {
-  return profilePlans.find((plan) => plan.key === profilePlan) || profilePlans[1];
-}
-
 function renderProfilePlan() {
-  const label = tr(currentProfilePlan().labelKey);
+  const current = profilePlans.find((plan) => plan.key === profilePlan);
+  const label = tr(current?.labelKey ?? 'choosePlan');
   $$('[data-plan-summary]').forEach((item) => { item.textContent = label; });
 }
 
@@ -3010,7 +3007,9 @@ function openSubscriptionDialog() {
   showDialog(tr('tariffSubscription'), tr('planSelectionHint'), profilePlansMarkup());
   const scope = $('[data-dialog-content]');
   $$('[data-select-profile-plan]', scope).forEach((button) => button.addEventListener('click', () => {
-    profilePlan = profilePlans.some((plan) => plan.key === button.dataset.selectProfilePlan) ? button.dataset.selectProfilePlan : 'user';
+    const selected = profilePlans.find((plan) => plan.key === button.dataset.selectProfilePlan);
+    if (!selected) return;
+    profilePlan = selected.key;
     localStorage.setItem(PROFILE_PLAN_KEY, profilePlan);
     renderProfilePlan();
     openSubscriptionDialog();
