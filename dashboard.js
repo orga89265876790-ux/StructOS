@@ -16,19 +16,19 @@ const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)]
 const copy = {
   RU: {
     timesheet: 'Табель',
-    language: 'Язык', balance: 'Баланс', bonuses: 'Бонусы', hello: 'Здравствуйте,', builderPassport: 'Паспорт строителя', complete: 'Заполнить', quickStart: 'БЫСТРЫЙ СТАРТ', analysis: 'Анализ', configure: 'Настроить', project: 'Проект', contract: 'Договор', estimate: 'Смета', of: 'из', workSpace: 'РАБОЧЕЕ ПРОСТРАНСТВО', objects: 'Объекты', add: 'Добавить', attention: 'Требует внимания', allGood: 'Всё в порядке', space: 'Пространство', spaceDescription: 'Ваше интерактивное поле быстрых функций', settings: 'Настройка', chooseWidgets: 'Выберите быстрые функции', done: 'Готово', dragHint: 'Удерживайте и перемещайте карточки', myObjects: 'Мои объекты', available: 'Доступно', addObject: 'Добавить объект', noObjects: 'Объектов пока нет', noObjectsCopy: 'Добавьте первый объект и свяжите с ним проект, договор и смету.', createObject: 'Создать объект', myProfile: 'Мой профиль', edit: 'Редактировать', tariffSubscription: 'Тарифы и подписка', userTariff: 'Пользователь', balanceBonuses: 'Баланс и бонусы', connections: 'Связи и контакты', home: 'Главная', profile: 'Профиль', invitations: 'Приглашения', invite: 'Пригласить', notifications: 'Уведомления', documents: 'Мои документы', logout: 'Выйти', copied: 'ID скопирован', objectName: 'Название объекта', objectPlaceholder: 'Например, Марушкино', cancel: 'Отмена', create: 'Создать', objectCreated: 'Объект добавлен', comingSoon: 'Раздел уже подготовлен и будет наполняться вашими данными.', goAnalysis: 'Перейти к анализу', openMain: 'Открыть главную', profileSaved: 'Данные профиля сохранены', widgetAnalysis: 'Анализы', widgetObjects: 'Объекты', widgetDocuments: 'Документы', widgetActs: 'Акты', widgetAttention: 'Внимание', widgetPassport: 'Паспорт', quickFunction: 'Быстрая функция'
+    language: 'Язык', balance: 'Баланс', bonuses: 'Бонусы', hello: 'Здравствуйте,', builderPassport: 'Паспорт строителя', complete: 'Заполнить', quickStart: 'БЫСТРЫЙ СТАРТ', analysis: 'Анализ', configure: 'Настроить', project: 'Проект', contract: 'Договор', estimate: 'Смета', of: 'из', workSpace: 'РАБОЧЕЕ ПРОСТРАНСТВО', objects: 'Объекты', add: 'Добавить', attention: 'Требует внимания', allGood: 'Всё в порядке', space: 'Пространство', spaceDescription: 'Ваше интерактивное поле быстрых функций', settings: 'Настройка', chooseWidgets: 'Выберите быстрые функции', done: 'Готово', dragHint: 'Удерживайте и перемещайте карточки', myObjects: 'Мои объекты', available: 'Доступно', addObject: 'Добавить объект', noObjects: 'Объектов пока нет', noObjectsCopy: 'Добавьте первый объект и свяжите с ним проект, договор и смету.', createObject: 'Создать объект', myProfile: 'Мой профиль', edit: 'Редактировать', tariffSubscription: 'Тарифы и подписка', userTariff: 'Пользователь', balanceBonuses: 'Баланс и бонусы', connections: 'Связи и контакты', home: 'Главная', profile: 'Профиль', invitations: 'Приглашения', invite: 'Пригласить', notifications: 'Уведомления', documents: 'Мои документы', logout: 'Выйти', copied: 'ID скопирован', objectName: 'Название объекта', objectPlaceholder: 'Например, Марушкино', cancel: 'Отмена', create: 'Создать', objectCreated: 'Объект добавлен', comingSoon: 'Раздел уже подготовлен и будет наполняться вашими данными.', goAnalysis: 'Перейти к анализу', openMain: 'Открыть главную', profileSaved: 'Данные профиля сохранены', widgetAnalysis: 'Анализы', widgetDocuments: 'Документы', widgetActs: 'Акты', widgetAttention: 'Внимание', widgetPassport: 'Паспорт', quickFunction: 'Быстрая функция'
   },
   EN: {
     timesheet: 'Timesheet',
-    language: 'Language', balance: 'Balance', bonuses: 'Bonuses', hello: 'Hello,', builderPassport: 'Builder Passport', complete: 'Complete', quickStart: 'QUICK START', analysis: 'Analysis', configure: 'Configure', project: 'Project', contract: 'Contract', estimate: 'Estimate', of: 'of', workSpace: 'WORKSPACE', objects: 'Objects', add: 'Add', attention: 'Needs attention', allGood: 'Everything is fine', space: 'Space', spaceDescription: 'Your interactive field of quick functions', settings: 'Settings', chooseWidgets: 'Choose quick functions', done: 'Done', dragHint: 'Hold and move cards', myObjects: 'My objects', available: 'Available', addObject: 'Add object', noObjects: 'No objects yet', noObjectsCopy: 'Add your first object and connect a project, contract, and estimate.', createObject: 'Create object', myProfile: 'My profile', edit: 'Edit', tariffSubscription: 'Plans and subscription', userTariff: 'User', balanceBonuses: 'Balance and bonuses', connections: 'Connections and contacts', home: 'Home', profile: 'Profile', invitations: 'Invitations', invite: 'Invite', notifications: 'Notifications', documents: 'My documents', logout: 'Log out', copied: 'ID copied', objectName: 'Object name', objectPlaceholder: 'For example, Marushkino', cancel: 'Cancel', create: 'Create', objectCreated: 'Object added', comingSoon: 'This section is ready and will be filled with your data.', goAnalysis: 'Go to analysis', openMain: 'Open home page', profileSaved: 'Profile saved', widgetAnalysis: 'Analysis', widgetObjects: 'Objects', widgetDocuments: 'Documents', widgetActs: 'Acts', widgetAttention: 'Attention', widgetPassport: 'Passport', quickFunction: 'Quick function'
+    language: 'Language', balance: 'Balance', bonuses: 'Bonuses', hello: 'Hello,', builderPassport: 'Builder Passport', complete: 'Complete', quickStart: 'QUICK START', analysis: 'Analysis', configure: 'Configure', project: 'Project', contract: 'Contract', estimate: 'Estimate', of: 'of', workSpace: 'WORKSPACE', objects: 'Objects', add: 'Add', attention: 'Needs attention', allGood: 'Everything is fine', space: 'Space', spaceDescription: 'Your interactive field of quick functions', settings: 'Settings', chooseWidgets: 'Choose quick functions', done: 'Done', dragHint: 'Hold and move cards', myObjects: 'My objects', available: 'Available', addObject: 'Add object', noObjects: 'No objects yet', noObjectsCopy: 'Add your first object and connect a project, contract, and estimate.', createObject: 'Create object', myProfile: 'My profile', edit: 'Edit', tariffSubscription: 'Plans and subscription', userTariff: 'User', balanceBonuses: 'Balance and bonuses', connections: 'Connections and contacts', home: 'Home', profile: 'Profile', invitations: 'Invitations', invite: 'Invite', notifications: 'Notifications', documents: 'My documents', logout: 'Log out', copied: 'ID copied', objectName: 'Object name', objectPlaceholder: 'For example, Marushkino', cancel: 'Cancel', create: 'Create', objectCreated: 'Object added', comingSoon: 'This section is ready and will be filled with your data.', goAnalysis: 'Go to analysis', openMain: 'Open home page', profileSaved: 'Profile saved', widgetAnalysis: 'Analysis', widgetDocuments: 'Documents', widgetActs: 'Acts', widgetAttention: 'Attention', widgetPassport: 'Passport', quickFunction: 'Quick function'
   },
   KY: {
     timesheet: 'Табель',
-    language: 'Тил', balance: 'Баланс', bonuses: 'Бонустар', hello: 'Саламатсызбы,', builderPassport: 'Куруучунун паспорту', complete: 'Толтуруу', quickStart: 'ТЕЗ БАШТОО', analysis: 'Талдоо', configure: 'Жөндөө', project: 'Долбоор', contract: 'Келишим', estimate: 'Смета', of: 'ичинен', workSpace: 'ИШ МЕЙКИНДИГИ', objects: 'Объекттер', add: 'Кошуу', attention: 'Көңүл буруу керек', allGood: 'Баары жайында', space: 'Мейкиндик', spaceDescription: 'Ыкчам функциялардын интерактивдүү талаасы', settings: 'Жөндөө', chooseWidgets: 'Ыкчам функцияларды тандаңыз', done: 'Даяр', dragHint: 'Карточкаларды кармап жылдырыңыз', myObjects: 'Менин объекттерим', available: 'Жеткиликтүү', addObject: 'Объект кошуу', noObjects: 'Азырынча объект жок', noObjectsCopy: 'Биринчи объектти кошуп, долбоорду, келишимди жана сметаны байланыштырыңыз.', createObject: 'Объект түзүү', myProfile: 'Менин профилим', edit: 'Түзөтүү', tariffSubscription: 'Тарифтер жана жазылуу', userTariff: 'Колдонуучу', balanceBonuses: 'Баланс жана бонустар', connections: 'Байланыштар жана контакттар', home: 'Башкы бет', profile: 'Профиль', invitations: 'Чакыруулар', invite: 'Чакыруу', notifications: 'Билдирүүлөр', documents: 'Менин документтерим', logout: 'Чыгуу', copied: 'ID көчүрүлдү', objectName: 'Объекттин аталышы', objectPlaceholder: 'Мисалы, Марушкино', cancel: 'Жокко чыгаруу', create: 'Түзүү', objectCreated: 'Объект кошулду', comingSoon: 'Бөлүм даяр жана сиздин маалыматтарыңыз менен толтурулат.', goAnalysis: 'Талдоого өтүү', openMain: 'Башкы бетти ачуу', profileSaved: 'Профиль сакталды', widgetAnalysis: 'Талдоолор', widgetObjects: 'Объекттер', widgetDocuments: 'Документтер', widgetActs: 'Актылар', widgetAttention: 'Көңүл буруу', widgetPassport: 'Паспорт', quickFunction: 'Ыкчам функция'
+    language: 'Тил', balance: 'Баланс', bonuses: 'Бонустар', hello: 'Саламатсызбы,', builderPassport: 'Куруучунун паспорту', complete: 'Толтуруу', quickStart: 'ТЕЗ БАШТОО', analysis: 'Талдоо', configure: 'Жөндөө', project: 'Долбоор', contract: 'Келишим', estimate: 'Смета', of: 'ичинен', workSpace: 'ИШ МЕЙКИНДИГИ', objects: 'Объекттер', add: 'Кошуу', attention: 'Көңүл буруу керек', allGood: 'Баары жайында', space: 'Мейкиндик', spaceDescription: 'Ыкчам функциялардын интерактивдүү талаасы', settings: 'Жөндөө', chooseWidgets: 'Ыкчам функцияларды тандаңыз', done: 'Даяр', dragHint: 'Карточкаларды кармап жылдырыңыз', myObjects: 'Менин объекттерим', available: 'Жеткиликтүү', addObject: 'Объект кошуу', noObjects: 'Азырынча объект жок', noObjectsCopy: 'Биринчи объектти кошуп, долбоорду, келишимди жана сметаны байланыштырыңыз.', createObject: 'Объект түзүү', myProfile: 'Менин профилим', edit: 'Түзөтүү', tariffSubscription: 'Тарифтер жана жазылуу', userTariff: 'Колдонуучу', balanceBonuses: 'Баланс жана бонустар', connections: 'Байланыштар жана контакттар', home: 'Башкы бет', profile: 'Профиль', invitations: 'Чакыруулар', invite: 'Чакыруу', notifications: 'Билдирүүлөр', documents: 'Менин документтерим', logout: 'Чыгуу', copied: 'ID көчүрүлдү', objectName: 'Объекттин аталышы', objectPlaceholder: 'Мисалы, Марушкино', cancel: 'Жокко чыгаруу', create: 'Түзүү', objectCreated: 'Объект кошулду', comingSoon: 'Бөлүм даяр жана сиздин маалыматтарыңыз менен толтурулат.', goAnalysis: 'Талдоого өтүү', openMain: 'Башкы бетти ачуу', profileSaved: 'Профиль сакталды', widgetAnalysis: 'Талдоолор', widgetDocuments: 'Документтер', widgetActs: 'Актылар', widgetAttention: 'Көңүл буруу', widgetPassport: 'Паспорт', quickFunction: 'Ыкчам функция'
   },
   TJ: {
     timesheet: 'Табел',
-    language: 'Забон', balance: 'Тавозун', bonuses: 'Бонусҳо', hello: 'Салом,', builderPassport: 'Шиносномаи сохтмончӣ', complete: 'Пур кардан', quickStart: 'ОҒОЗИ ЗУД', analysis: 'Таҳлил', configure: 'Танзим', project: 'Лоиҳа', contract: 'Шартнома', estimate: 'Смета', of: 'аз', workSpace: 'ФАЗОИ КОРӢ', objects: 'Объектҳо', add: 'Илова кардан', attention: 'Диққат лозим', allGood: 'Ҳама чиз хуб аст', space: 'Фазо', spaceDescription: 'Майдони интерактивии вазифаҳои зуд', settings: 'Танзимот', chooseWidgets: 'Вазифаҳои зудро интихоб кунед', done: 'Тайёр', dragHint: 'Кортҳоро нигоҳ дошта, ҳаракат диҳед', myObjects: 'Объектҳои ман', available: 'Дастрас', addObject: 'Иловаи объект', noObjects: 'Ҳоло объект нест', noObjectsCopy: 'Объекти аввалро илова кунед ва лоиҳа, шартнома ва сметаро пайваст намоед.', createObject: 'Сохтани объект', myProfile: 'Профили ман', edit: 'Таҳрир', tariffSubscription: 'Тарифҳо ва обуна', userTariff: 'Истифодабаранда', balanceBonuses: 'Тавозун ва бонусҳо', connections: 'Алоқаҳо ва тамосҳо', home: 'Асосӣ', profile: 'Профил', invitations: 'Даъватҳо', invite: 'Даъват кардан', notifications: 'Огоҳиҳо', documents: 'Ҳуҷҷатҳои ман', logout: 'Баромадан', copied: 'ID нусха шуд', objectName: 'Номи объект', objectPlaceholder: 'Масалан, Марушкино', cancel: 'Бекор кардан', create: 'Сохтан', objectCreated: 'Объект илова шуд', comingSoon: 'Бахш омода аст ва бо маълумоти шумо пур карда мешавад.', goAnalysis: 'Гузариш ба таҳлил', openMain: 'Кушодани саҳифаи асосӣ', profileSaved: 'Профил нигоҳ дошта шуд', widgetAnalysis: 'Таҳлилҳо', widgetObjects: 'Объектҳо', widgetDocuments: 'Ҳуҷҷатҳо', widgetActs: 'Санадҳо', widgetAttention: 'Диққат', widgetPassport: 'Шиноснома', quickFunction: 'Вазифаи зуд'
+    language: 'Забон', balance: 'Тавозун', bonuses: 'Бонусҳо', hello: 'Салом,', builderPassport: 'Шиносномаи сохтмончӣ', complete: 'Пур кардан', quickStart: 'ОҒОЗИ ЗУД', analysis: 'Таҳлил', configure: 'Танзим', project: 'Лоиҳа', contract: 'Шартнома', estimate: 'Смета', of: 'аз', workSpace: 'ФАЗОИ КОРӢ', objects: 'Объектҳо', add: 'Илова кардан', attention: 'Диққат лозим', allGood: 'Ҳама чиз хуб аст', space: 'Фазо', spaceDescription: 'Майдони интерактивии вазифаҳои зуд', settings: 'Танзимот', chooseWidgets: 'Вазифаҳои зудро интихоб кунед', done: 'Тайёр', dragHint: 'Кортҳоро нигоҳ дошта, ҳаракат диҳед', myObjects: 'Объектҳои ман', available: 'Дастрас', addObject: 'Иловаи объект', noObjects: 'Ҳоло объект нест', noObjectsCopy: 'Объекти аввалро илова кунед ва лоиҳа, шартнома ва сметаро пайваст намоед.', createObject: 'Сохтани объект', myProfile: 'Профили ман', edit: 'Таҳрир', tariffSubscription: 'Тарифҳо ва обуна', userTariff: 'Истифодабаранда', balanceBonuses: 'Тавозун ва бонусҳо', connections: 'Алоқаҳо ва тамосҳо', home: 'Асосӣ', profile: 'Профил', invitations: 'Даъватҳо', invite: 'Даъват кардан', notifications: 'Огоҳиҳо', documents: 'Ҳуҷҷатҳои ман', logout: 'Баромадан', copied: 'ID нусха шуд', objectName: 'Номи объект', objectPlaceholder: 'Масалан, Марушкино', cancel: 'Бекор кардан', create: 'Сохтан', objectCreated: 'Объект илова шуд', comingSoon: 'Бахш омода аст ва бо маълумоти шумо пур карда мешавад.', goAnalysis: 'Гузариш ба таҳлил', openMain: 'Кушодани саҳифаи асосӣ', profileSaved: 'Профил нигоҳ дошта шуд', widgetAnalysis: 'Таҳлилҳо', widgetDocuments: 'Ҳуҷҷатҳо', widgetActs: 'Санадҳо', widgetAttention: 'Диққат', widgetPassport: 'Шиноснома', quickFunction: 'Вазифаи зуд'
   }
 };
 
@@ -168,19 +168,19 @@ Object.assign(copy.TJ, {
 
 Object.assign(copy.RU, {
   newDrawing: 'Новый рисунок', drawingUnsavedTitle: 'Текущий рисунок не сохранён', drawingUnsavedCopy: 'Сохранить текущий рисунок перед созданием нового?', saveCurrentDrawing: 'Сохранить текущий', discardCurrentDrawing: 'Сбросить текущий', nameDrawing: 'Название рисунка', drawingNameRequired: 'Введите название рисунка', newDrawingReady: 'Новый рисунок готов', noColor: 'Без цвета',
-  allObjects: 'Все действующие объекты', activeObjectsCount: 'Активных', fullCycleObject: 'Полный цикл', quickObject: 'Быстрый', completedListObject: 'Завершён', reorderObjectsHint: 'Активные объекты можно менять местами перетаскиванием', dragObject: 'Изменить порядок объекта', orderSaved: 'Порядок объектов сохранён', openObjectAction: 'Войти в объект', rename: 'Переименовать', renameObject: 'Изменить название объекта', renameSection: 'Изменить название раздела', enterNewName: 'Введите новое название', nameUpdated: 'Название изменено'
+  fullCycleObject: 'Полный цикл', completedListObject: 'Завершён', openObjectAction: 'Войти в объект', rename: 'Переименовать', renameObject: 'Изменить название объекта', renameSection: 'Изменить название раздела', enterNewName: 'Введите новое название', nameUpdated: 'Название изменено'
 });
 Object.assign(copy.EN, {
   newDrawing: 'New drawing', drawingUnsavedTitle: 'The current drawing is not saved', drawingUnsavedCopy: 'Save the current drawing before starting a new one?', saveCurrentDrawing: 'Save current', discardCurrentDrawing: 'Discard current', nameDrawing: 'Drawing name', drawingNameRequired: 'Enter a drawing name', newDrawingReady: 'New drawing ready', noColor: 'No color',
-  allObjects: 'All active objects', activeObjectsCount: 'Active', fullCycleObject: 'Full cycle', quickObject: 'Quick', completedListObject: 'Completed', reorderObjectsHint: 'Drag active objects to change their order', dragObject: 'Change object order', orderSaved: 'Object order saved', openObjectAction: 'Open object', rename: 'Rename', renameObject: 'Change object name', renameSection: 'Change section name', enterNewName: 'Enter a new name', nameUpdated: 'Name updated'
+  fullCycleObject: 'Full cycle', completedListObject: 'Completed', openObjectAction: 'Open object', rename: 'Rename', renameObject: 'Change object name', renameSection: 'Change section name', enterNewName: 'Enter a new name', nameUpdated: 'Name updated'
 });
 Object.assign(copy.KY, {
   newDrawing: 'Жаңы сүрөт', drawingUnsavedTitle: 'Учурдагы сүрөт сакталган жок', drawingUnsavedCopy: 'Жаңы сүрөттү баштоодон мурун учурдагыны сактайсызбы?', saveCurrentDrawing: 'Учурдагыны сактоо', discardCurrentDrawing: 'Учурдагыны өчүрүү', nameDrawing: 'Сүрөттүн аталышы', drawingNameRequired: 'Сүрөттүн аталышын жазыңыз', newDrawingReady: 'Жаңы сүрөт даяр', noColor: 'Түссүз',
-  allObjects: 'Бардык иштеп жаткан объекттер', activeObjectsCount: 'Активдүү', fullCycleObject: 'Толук цикл', quickObject: 'Тез', completedListObject: 'Аяктады', reorderObjectsHint: 'Активдүү объекттерди сүйрөп иреттеңиз', dragObject: 'Объекттин тартибин өзгөртүү', orderSaved: 'Объекттердин тартиби сакталды', openObjectAction: 'Объектке кирүү', rename: 'Атын өзгөртүү', renameObject: 'Объекттин атын өзгөртүү', renameSection: 'Бөлүмдүн атын өзгөртүү', enterNewName: 'Жаңы аталышты жазыңыз', nameUpdated: 'Аталышы өзгөртүлдү'
+  fullCycleObject: 'Толук цикл', completedListObject: 'Аяктады', openObjectAction: 'Объектке кирүү', rename: 'Атын өзгөртүү', renameObject: 'Объекттин атын өзгөртүү', renameSection: 'Бөлүмдүн атын өзгөртүү', enterNewName: 'Жаңы аталышты жазыңыз', nameUpdated: 'Аталышы өзгөртүлдү'
 });
 Object.assign(copy.TJ, {
   newDrawing: 'Расми нав', drawingUnsavedTitle: 'Расми ҷорӣ нигоҳ дошта нашудааст', drawingUnsavedCopy: 'Пеш аз расми нав расми ҷориро нигоҳ дорем?', saveCurrentDrawing: 'Нигоҳ доштани ҷорӣ', discardCurrentDrawing: 'Партофтани ҷорӣ', nameDrawing: 'Номи расм', drawingNameRequired: 'Номи расмро ворид кунед', newDrawingReady: 'Расми нав омода аст', noColor: 'Бе ранг',
-  allObjects: 'Ҳамаи объектҳои фаъол', activeObjectsCount: 'Фаъол', fullCycleObject: 'Давраи пурра', quickObject: 'Зуд', completedListObject: 'Анҷом ёфт', reorderObjectsHint: 'Объектҳои фаъолро кашида тартиб диҳед', dragObject: 'Тағйири тартиби объект', orderSaved: 'Тартиби объектҳо нигоҳ дошта шуд', openObjectAction: 'Кушодани объект', rename: 'Иваз кардани ном', renameObject: 'Иваз кардани номи объект', renameSection: 'Иваз кардани номи бахш', enterNewName: 'Номи навро ворид кунед', nameUpdated: 'Ном иваз шуд'
+  fullCycleObject: 'Давраи пурра', completedListObject: 'Анҷом ёфт', openObjectAction: 'Кушодани объект', rename: 'Иваз кардани ном', renameObject: 'Иваз кардани номи объект', renameSection: 'Иваз кардани номи бахш', enterNewName: 'Номи навро ворид кунед', nameUpdated: 'Ном иваз шуд'
 });
 
 Object.assign(copy.RU, {
@@ -1534,7 +1534,7 @@ function activityActionFromElement(element) {
   const ignored = '[data-bottom-menu-toggle],[data-tab],[data-menu-open],[data-menu-close],[data-refresh-page],[data-force-refresh],[data-theme-toggle],[data-language]';
   if (element.matches(ignored)) return null;
   const projectAction = element.matches('[data-analysis-type],[data-run-analysis],[data-open-object],[data-my-project],[data-open-object-analysis],[data-view-object-report],[data-object-upload],[data-start-ready],[data-open-report-document],[data-project-analysis-tab]')
-    || ['projects', 'analysis-detail', 'objects', 'cashflow'].includes(element.closest('[data-panel]')?.dataset.panel);
+    || ['projects', 'analysis-detail', 'cashflow'].includes(element.closest('[data-panel]')?.dataset.panel);
   const datasetKey = Object.entries(element.dataset).find(([key]) => !['i18n'].includes(key));
   const action = datasetKey ? `${datasetKey[0]}:${datasetKey[1] || 'click'}` : (element.getAttribute('aria-label') || element.textContent || element.tagName).trim().slice(0, 80);
   return { type: projectAction ? 'project' : 'cabinet', action };
@@ -3149,7 +3149,7 @@ function setPanel(name) {
     catch { activeCommercialProposalId = pathParts.join('/'); }
   }
   const projectPanels = ['proposals', 'proposal-detail', 'project-analysis', 'detailed-project-detail', 'contract-review', 'analysis-detail'];
-  const next = ['home', 'projects', ...projectPanels, 'space', 'games', 'objects', 'cashflow', 'profile', 'passport', 'timesheet2'].includes(requestedPanel) ? requestedPanel : 'home';
+  const next = ['home', 'projects', ...projectPanels, 'space', 'games', 'cashflow', 'profile', 'passport', 'timesheet2'].includes(requestedPanel) ? requestedPanel : 'home';
   if (next === 'projects' && $('[data-panel="projects"]')?.hidden) expandedProjectIds.clear();
   $('[data-dashboard]').classList.toggle('is-space-mode', next === 'space');
   if (next !== 'space') {
@@ -3172,7 +3172,6 @@ function setPanel(name) {
   if (next === 'project-analysis') { renderDetailedProjectUpload(); renderDetailedProjectRecords(); }
   if (next === 'detailed-project-detail') renderDetailedProjectDetail();
   if (next === 'analysis-detail') renderAnalysisDetail();
-  if (next === 'objects') renderObjects();
   if (next === 'cashflow') renderCashflow();
   if (next === 'profile') { renderProfilePersonalData(); renderConnectionsSummary(); }
   if (next === 'passport') renderPassportEditor();
@@ -3237,7 +3236,6 @@ function closeMenu() {
 
 const widgetDefinitions = {
   analysis: { label: 'widgetAnalysis', icon: '⌁', hint: '3' },
-  objects: { label: 'widgetObjects', icon: '⌂', hint: '0 / 1' },
   documents: { label: 'widgetDocuments', icon: '▤', hint: '0' },
   acts: { label: 'widgetActs', icon: '✓', hint: '∞' },
   attention: { label: 'widgetAttention', icon: '!', hint: '0' },
@@ -3630,9 +3628,7 @@ function renderWidgets() {
     card.classList.toggle('is-pulsing', Boolean(style.pulse));
     const size = widgetSizes[id] || { width: 138, height: 96 };
     applyWidgetDimensions(card, size.width, size.height, canvas);
-    const hint = id === 'objects'
-      ? `${combinedManagedObjects().filter((object) => !object.completed).length}`
-      : id === 'tasks' ? `${todoItems.filter((item) => !item.done).length} / ${todoItems.length}`
+    const hint = id === 'tasks' ? `${todoItems.filter((item) => !item.done).length} / ${todoItems.length}`
         : id === 'finance' ? `${cashflowObjects.length}`
           : id === 'passport' ? `${passportCompletion()}%`
           : id === 'calendar' ? new Intl.DateTimeFormat(root.lang || 'ru', { day: 'numeric', month: 'short' }).format(new Date()) : definition.hint;
@@ -9978,79 +9974,6 @@ function openReportChooser(objectOrId) {
   $$('[data-open-report-document]').forEach((button) => button.addEventListener('click', () => openAnalyzedDocument(object.id, button.dataset.openReportDocument)));
 }
 
-function combinedManagedObjects() {
-  const coreObjects = objectRegistry
-    .filter((object) => object.status === 'active' || object.status === 'completed')
-    .map((object) => ({
-      key: `core:${object.id}`,
-      id: object.id,
-      source: 'core',
-      name: object.name,
-      typeLabel: tr('fullCycleObject'),
-      completed: object.status === 'completed',
-      date: object.startedAt || object.analyzedAt || object.uploadedAt,
-      completedAt: object.completedAt || null,
-      details: `${(object.files || []).length} ${tr('attachedDocuments')} · ${tr('memoryUsed')}: ${formatStorage((object.files || []).reduce((total, file) => total + (Number(file.size) || 0), 0))}`
-    }));
-  const quickObjects = cashflowObjects.map((object) => ({
-    key: `quick:${object.id}`,
-    id: object.id,
-    source: 'quick',
-    name: object.name,
-    typeLabel: tr('quickObject'),
-    completed: Boolean(object.completed),
-    date: object.createdAt,
-    completedAt: object.completedAt || null,
-    details: `${object.sections.length} ${tr('sectionCalculations')}`
-  }));
-  const invitedManagedObjects = invitedObjects.filter((object) => ['active', 'completed'].includes(object.status)).map((object) => ({
-    key: `invited:${object.id}`,
-    id: object.id,
-    source: 'invited',
-    name: invitedObjectName(object),
-    typeLabel: tr('invitedObject'),
-    completed: object.status === 'completed',
-    date: object.invitedAt,
-    completedAt: object.completedAt || null,
-    details: `${tr('invitedRole')}: ${tr(object.roleKey || 'objectParticipant')} · ${tr('invitedBy')}: ${object.invitedBy}`
-  }));
-  const objects = [...coreObjects, ...quickObjects, ...invitedManagedObjects];
-  const orderIndex = new Map(unifiedObjectOrder.map((key, index) => [key, index]));
-  const active = objects.filter((object) => !object.completed).sort((a, b) => {
-    const aOrder = orderIndex.get(a.key);
-    const bOrder = orderIndex.get(b.key);
-    if (aOrder !== undefined && bOrder !== undefined) return aOrder - bOrder;
-    if (aOrder !== undefined) return 1;
-    if (bOrder !== undefined) return -1;
-    return new Date(b.date || 0) - new Date(a.date || 0);
-  });
-  const completed = objects.filter((object) => object.completed).sort((a, b) => new Date(b.completedAt || b.date || 0) - new Date(a.completedAt || a.date || 0));
-  return [...active, ...completed];
-}
-
-function unifiedObjectRowMarkup(object) {
-  const dateValue = object.completed ? object.completedAt || object.date : object.date;
-  const status = tr(object.completed ? 'completedListObject' : 'inWork');
-  const meta = `${status}: ${formatObjectDate(dateValue)} · ${object.details}`;
-  const handle = object.completed
-    ? '<span class="unified-drag-placeholder" aria-hidden="true">✓</span>'
-    : `<button class="unified-drag-handle" type="button" data-unified-drag aria-label="${escapeHtml(`${tr('dragObject')}: ${object.name}`)}" title="${escapeHtml(tr('dragObject'))}"><span></span><span></span><span></span></button>`;
-  const invitationBadge = object.source === 'invited' ? `<span class="invited-object-ribbon"><i aria-hidden="true"></i>${escapeHtml(tr('byInvitation'))}</span>` : '';
-  return `<article class="unified-object-row is-${object.source}${object.completed ? ' is-completed' : ''}" data-unified-object="${escapeHtml(object.key)}" data-open-unified="${escapeHtml(object.key)}" role="button" tabindex="0" aria-label="${escapeHtml(`${tr('openObjectAction')}: ${object.name}`)}">${invitationBadge}${handle}<div class="unified-object-open"><span class="unified-object-icon" aria-hidden="true">${object.source === 'quick' ? '+₽−' : object.source === 'invited' ? '↗' : '⌂'}</span><span class="unified-object-copy"><strong>${escapeHtml(object.name)}</strong><span class="unified-object-badges"><b class="is-${object.source}">${escapeHtml(object.typeLabel)}</b><b class="is-status">${escapeHtml(status)}</b></span><small>${escapeHtml(meta)}</small></span><span class="unified-object-arrow" aria-hidden="true">›</span></div></article>`;
-}
-
-function openUnifiedObject(key) {
-  if (key.startsWith('quick:')) {
-    const id = key.slice('quick:'.length);
-    if (!cashflowObjects.some((object) => object.id === id)) return;
-    activeCashObjectId = id;
-    setPanel('cashflow');
-    return;
-  }
-  if (key.startsWith('invited:')) { openInvitedObjectCard(key.slice('invited:'.length)); return; }
-  if (key.startsWith('core:')) openObjectCard(key.slice('core:'.length));
-}
-
 function confirmDeclineInvitation(id) {
   const object = invitedObjects.find((item) => item.id === id && ['pending', 'active'].includes(item.status));
   if (!object) return;
@@ -10079,6 +10002,11 @@ function acceptInvitation(id) {
   showToast(tr('invitationAccepted'));
 }
 
+function invitationStatusKey(object) {
+  if (object.status === 'pending') return 'invitationPending';
+  return object.status === 'completed' ? 'completedListObject' : 'inWork';
+}
+
 function openInvitedObjectCard(id) {
   const object = invitedObjects.find((item) => item.id === id);
   if (!object) return;
@@ -10089,93 +10017,27 @@ function openInvitedObjectCard(id) {
   }).join('');
   const isPending = object.status === 'pending';
   const invitationActions = ['pending', 'active'].includes(object.status) ? `<div class="result-actions invited-object-actions">${isPending ? `<button class="primary-button" type="button" data-accept-invitation>${escapeHtml(tr('acceptInvitation'))}</button>` : ''}<button class="outline-button is-danger" type="button" data-decline-invitation>${escapeHtml(tr('declineInvitation'))}</button></div>` : '';
-  showDialog(escapeHtml(name), tr('invitedToObject'), `<section class="invited-object-card"><div class="invited-object-status"><span>↗</span><div><b>${tr('invitedObject')}</b><small>${tr(isPending ? 'invitationPending' : 'inWork')}</small></div></div><dl><div><dt>${tr('invitedRole')}</dt><dd>${tr(object.roleKey || 'objectParticipant')}</dd></div><div><dt>${tr('invitedBy')}</dt><dd>${escapeHtml(object.invitedBy)}</dd></div><div><dt>${tr('invitedAt')}</dt><dd>${escapeHtml(formatObjectDate(object.invitedAt))}</dd></div></dl><p>${tr('invitedDocumentsHint')}</p><div class="object-document-chooser">${documents}</div>${invitationActions}</section>`);
+  showDialog(escapeHtml(name), tr('invitedToObject'), `<section class="invited-object-card"><div class="invited-object-status"><span>↗</span><div><b>${tr('invitedObject')}</b><small>${tr(invitationStatusKey(object))}</small></div></div><dl><div><dt>${tr('invitedRole')}</dt><dd>${tr(object.roleKey || 'objectParticipant')}</dd></div><div><dt>${tr('invitedBy')}</dt><dd>${escapeHtml(object.invitedBy)}</dd></div><div><dt>${tr('invitedAt')}</dt><dd>${escapeHtml(formatObjectDate(object.invitedAt))}</dd></div></dl><p>${tr('invitedDocumentsHint')}</p><div class="object-document-chooser">${documents}</div>${invitationActions}</section>`);
   $('[data-dialog]')?.classList.add('invited-object-dialog');
   $$('[data-invited-document]', $('[data-dialog-content]')).forEach((button) => button.addEventListener('click', () => showToast(tr('ownerWillShare'))));
   $('[data-accept-invitation]')?.addEventListener('click', () => acceptInvitation(object.id));
   $('[data-decline-invitation]')?.addEventListener('click', () => confirmDeclineInvitation(object.id));
 }
 
-function persistUnifiedObjectOrder(list) {
-  unifiedObjectOrder = $$('[data-unified-object]:not(.is-completed)', list).map((card) => card.dataset.unifiedObject);
-  localStorage.setItem(OBJECT_ORDER_KEY, JSON.stringify(unifiedObjectOrder));
-}
-
-function enableUnifiedObjectSorting(handle, card, list) {
-  let pointerId = null;
-  let moved = false;
-  let startY = 0;
-  const moveCard = (direction) => {
-    const activeCards = $$('[data-unified-object]:not(.is-completed)', list);
-    const index = activeCards.indexOf(card);
-    const nextIndex = Math.max(0, Math.min(activeCards.length - 1, index + direction));
-    const target = activeCards[nextIndex];
-    if (!target || target === card) return;
-    if (direction < 0) list.insertBefore(card, target);
-    else list.insertBefore(card, target.nextSibling);
-    persistUnifiedObjectOrder(list);
-    showToast(tr('orderSaved'));
-  };
-  handle.addEventListener('keydown', (event) => {
-    if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
-    event.preventDefault();
-    moveCard(event.key === 'ArrowUp' ? -1 : 1);
-  });
-  handle.addEventListener('pointerdown', (event) => {
-    event.preventDefault();
-    pointerId = event.pointerId;
-    startY = event.clientY;
-    moved = false;
-    card.classList.add('is-dragging');
-    handle.setPointerCapture(event.pointerId);
-  });
-  handle.addEventListener('pointermove', (event) => {
-    if (event.pointerId !== pointerId) return;
-    event.preventDefault();
-    moved ||= Math.abs(event.clientY - startY) > 5;
-    const activeCards = $$('[data-unified-object]:not(.is-completed)', list).filter((item) => item !== card);
-    const next = activeCards.find((item) => event.clientY < item.getBoundingClientRect().top + item.offsetHeight / 2);
-    const firstCompleted = $('[data-unified-object].is-completed', list);
-    if (next) list.insertBefore(card, next);
-    else if (firstCompleted) list.insertBefore(card, firstCompleted);
-    else list.append(card);
-  });
-  const finish = (event) => {
-    if (event.pointerId !== pointerId) return;
-    if (handle.hasPointerCapture(event.pointerId)) handle.releasePointerCapture(event.pointerId);
-    pointerId = null;
-    card.classList.remove('is-dragging');
-    if (moved) { persistUnifiedObjectOrder(list); showToast(tr('orderSaved')); }
-  };
-  handle.addEventListener('pointerup', finish);
-  handle.addEventListener('pointercancel', finish);
-}
-
 function renderObjects() {
   const uploaded = objectRegistry.filter((object) => object.status === 'uploaded');
   const ready = objectRegistry.filter((object) => object.status === 'ready');
   const active = objectRegistry.filter((object) => object.status === 'active');
-  const combined = combinedManagedObjects();
   $$('[data-uploaded-objects-list]').forEach((list) => { list.innerHTML = uploaded.map(objectRowMarkup).join(''); });
   $$('[data-ready-objects-list]').forEach((list) => { list.innerHTML = ready.map(objectRowMarkup).join(''); });
   $$('[data-active-objects-list]').forEach((list) => { list.innerHTML = active.map(objectRowMarkup).join(''); });
-  $$('[data-all-objects-list]').forEach((list) => {
-    list.innerHTML = combined.map(unifiedObjectRowMarkup).join('');
-    $$('[data-open-unified]', list).forEach((card) => {
-      card.addEventListener('click', (event) => { if (!event.target.closest('[data-unified-drag]')) openUnifiedObject(card.dataset.openUnified); });
-      card.addEventListener('keydown', (event) => { if (event.target !== card || !['Enter', ' '].includes(event.key)) return; event.preventDefault(); openUnifiedObject(card.dataset.openUnified); });
-    });
-    $$('[data-unified-drag]', list).forEach((handle) => enableUnifiedObjectSorting(handle, handle.closest('[data-unified-object]'), list));
-  });
   $$('[data-uploaded-count]').forEach((count) => { count.textContent = String(uploaded.length); });
   $$('[data-ready-count]').forEach((count) => { count.textContent = String(ready.length); });
   $$('[data-active-count]').forEach((count) => { count.textContent = String(active.length); });
-  $$('[data-all-active-count]').forEach((count) => { count.textContent = String(combined.filter((object) => !object.completed).length); });
   $$('[data-active-available]').forEach((count) => { count.textContent = String(Math.max(0, ACTIVE_OBJECT_LIMIT - active.length)); });
   $$('[data-uploaded-empty]').forEach((empty) => { empty.hidden = uploaded.length > 0; });
   $$('[data-ready-empty]').forEach((empty) => { empty.hidden = ready.length > 0; });
   $$('[data-active-empty]').forEach((empty) => { empty.hidden = active.length > 0; });
-  $$('[data-all-objects-empty]').forEach((empty) => { empty.hidden = combined.length > 0; });
   $$('[data-start-ready]').forEach((button) => button.addEventListener('click', () => startReadyObject(button.dataset.startReady)));
   $$('[data-delete-ready]').forEach((button) => button.addEventListener('click', () => deleteReadyObject(button.dataset.deleteReady)));
   $$('[data-open-object]').forEach((button) => button.addEventListener('click', () => openObjectCard(button.dataset.openObject)));
@@ -10304,7 +10166,7 @@ function startReadyObject(id) {
   if (!object) return;
   if (object.status === 'active') {
     $('[data-dialog]')?.close();
-    setPanel('objects');
+    openObjectCard(id);
     return;
   }
   const activeCount = objectRegistry.filter((item) => item.status === 'active').length;
@@ -10650,11 +10512,11 @@ function runAnalysis() {
 }
 
 function openInvitationsCenter() {
-  const active = homePendingInvitations();
-  const markup = active.length
-    ? `<div class="home-invitation-list">${active.map((object) => `<button type="button" data-open-home-invitation="${escapeHtml(object.id)}"><span>↗</span><span><strong>${escapeHtml(invitedObjectName(object))}</strong><small>${escapeHtml(tr(object.roleKey || 'objectParticipant'))} · ${escapeHtml(formatObjectDate(object.invitedAt))}</small></span><i>›</i></button>`).join('')}</div>`
+  const invitations = [...homePendingInvitations(), ...invitedObjects.filter(({ status }) => status === 'active' || status === 'completed')];
+  const markup = invitations.length
+    ? `<div class="home-invitation-list">${invitations.map((object) => `<button type="button" data-open-home-invitation="${escapeHtml(object.id)}"><span>↗</span><span><strong>${escapeHtml(invitedObjectName(object))}</strong><small>${escapeHtml(tr(object.roleKey || 'objectParticipant'))} · ${escapeHtml(tr(invitationStatusKey(object)))} · ${escapeHtml(formatObjectDate(object.invitedAt))}</small></span><i>›</i></button>`).join('')}</div>`
     : `<div class="history-empty">${escapeHtml(tr('noObjects'))}</div>`;
-  showDialog(escapeHtml(tr('invitationsCenter')), `${active.length} · ${escapeHtml(tr('invitations'))}`, markup);
+  showDialog(escapeHtml(tr('invitationsCenter')), `${invitations.length} · ${escapeHtml(tr('invitations'))}`, markup);
   $$('[data-open-home-invitation]').forEach((button) => button.addEventListener('click', () => openInvitedObjectCard(button.dataset.openHomeInvitation)));
 }
 
@@ -10812,7 +10674,6 @@ function openView(view) {
   if (view === 'projects') { setPanel('projects'); return; }
   if (view === 'proposals') { setPanel('proposals'); return; }
   if (view === 'games') { setPanel('games'); return; }
-  if (view === 'objects') { setPanel('objects'); return; }
   if (view === 'invitations') { openInvitationsCenter(); return; }
   if (view === 'notifications') { openNotificationsCenter(); return; }
   if (view === 'tasks') { openTodoDialog(); return; }
@@ -11217,26 +11078,6 @@ function openOfflineSyncDialog() {
 }
 
 offlineSync.subscribe(handleOfflineSyncState);
-
-function openObjectDialog() {
-  if (objectRegistry.filter((object) => object.status === 'active').length >= ACTIVE_OBJECT_LIMIT) {
-    showActiveLimit();
-    return;
-  }
-  showDialog(tr('addObject'), tr('noObjectsCopy'), `<div class="object-form"><label><span class="sr-only">${tr('objectName')}</span><input data-object-name maxlength="80" placeholder="${tr('objectPlaceholder')}" /></label><button class="primary-button" type="button" data-create-object>${tr('create')}</button></div>`);
-  setTimeout(() => $('[data-object-name]')?.focus(), 40);
-  $('[data-create-object]')?.addEventListener('click', () => {
-    const name = $('[data-object-name]').value.trim();
-    if (!name) { $('[data-object-name]').focus(); return; }
-    const now = new Date().toISOString();
-    objectRegistry.unshift({ id: createObjectId(), name, projectTitle: name, projectSection: name, documentTitles: normalizeProjectDocumentTitles(), contractNumber: '', status: 'active', createdAt: now, updatedAt: now, uploadedAt: now, analyzedAt: now, startedAt: now, completedAt: null, files: [] });
-    saveObjects();
-    renderObjects();
-    renderWidgets();
-    $('[data-dialog]').close();
-    showToast(tr('objectCreated'));
-  });
-}
 
 async function logout() {
   localStorage.removeItem(DEMO_SESSION_KEY);
@@ -11658,7 +11499,6 @@ $$('[data-create-project-object]').forEach((button) => button.addEventListener('
 $('[data-quick-project-analysis]')?.addEventListener('click', () => openProjectObjectWizard({ quickProjectOnly: true }));
 $('[data-quick-object-start]')?.addEventListener('click', openCashObjectDialog);
 $('[data-open-sync-dialog]')?.addEventListener('click', openOfflineSyncDialog);
-$$('[data-add-object]').forEach((button) => button.addEventListener('click', openObjectDialog));
 $$('[data-add-cash-object]').forEach((button) => button.addEventListener('click', openCashObjectDialog));
 $('[data-export-all-cashflow]')?.addEventListener('click', openAllCashflowExportDialog);
 $('[data-profile-menu]').addEventListener('click', () => $('.drawer-group').classList.toggle('is-open'));
