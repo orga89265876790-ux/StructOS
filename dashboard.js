@@ -2,7 +2,7 @@ import { personalRoleCopy, roleFields, roleSummary, loadRoles, bindRoleFields, c
 import { mountTimesheet2 } from './timesheet2.js';
 import { timesheetSnapshot } from './timesheet.js';
 import { supabaseConfig } from './auth-config.js';
-import { professions } from './professions.js';
+import { bindProfessionPicker } from './profession-picker.js';
 import { metroDirectory } from './metro-directory.js';
 import { createOfflineSyncEngine } from './offline-sync.js';
 import { bindProjectNotes, createProjectNotesStore } from './project-notebook.js';
@@ -303,7 +303,7 @@ Object.assign(copy.TJ, { selectNationality: 'Навиштани миллатро
 Object.assign(copy.RU, {
   residenceCity: 'Город проживания', nearestMetro: 'Ближайшее метро', selectMetro: 'Начните вводить станцию метро', noMetroMatches: 'Для этого города станции метро не найдены', fullYears: 'Полных лет', contactPhone: 'Телефон для связи', contactEmail: 'Email для связи', messengerLinked: 'Привязан ли мессенджер к StructOS?', messengerMissingHint: 'Это нужно исправить, чтобы быть среди первых получателей лучших предложений и повышать деловую активность.', activeMessengers: 'Активные мессенджеры', maxMessenger: 'MAX', telegramMessenger: 'Telegram', whatsappMessenger: 'WhatsApp',
   preferredSchedule: 'Желаемый график', chooseWeekdays: 'Выбрать дни недели', anySchedule: 'Любой график', nightShifts: 'Ночные смены', bestCallTime: 'Когда лучше звонить?', timeFrom: 'С', timeTo: 'До', weekdayMon: 'Пн', weekdayTue: 'Вт', weekdayWed: 'Ср', weekdayThu: 'Чт', weekdayFri: 'Пт', weekdaySat: 'Сб', weekdaySun: 'Вс', scheduleDaysTitle: 'Дни желаемого графика', scheduleDaysHint: 'Отметьте все подходящие дни недели.', done: 'Готово',
-  professions: 'Профессии', professionDirectoryHint: 'Начните вводить профессию и выберите её из строительного справочника.', selectProfession: 'Начните вводить профессию', workExperience: 'Опыт работы', experienceYears: 'Лет', addProfession: 'Добавить профессию', removeProfession: 'Удалить профессию', skills: 'Навыки, которыми владею', skillsHint: 'Например: ПНР электрика, ПНР слаботочка, сварка.', skillPlaceholder: 'Введите навык', addSkill: 'Добавить навык', removeSkill: 'Удалить навык', duplicateSkill: 'Такой навык уже добавлен',
+  professions: 'Профессии', professionDirectoryHint: 'Начните вводить профессию и выберите её из строительного справочника.', selectProfession: 'Профессия или специализация', workExperience: 'Опыт работы', experienceYears: 'Лет', addProfession: 'Добавить профессию', removeProfession: 'Удалить профессию', skills: 'Навыки, которыми владею', skillsHint: 'Например: ПНР электрика, ПНР слаботочка, сварка.', skillPlaceholder: 'Введите навык', addSkill: 'Добавить навык', removeSkill: 'Удалить навык', duplicateSkill: 'Такой навык уже добавлен',
   analyzeDocument: 'Анализировать', analyzingDocument: 'Анализируем документ', analyzingDocumentHint: 'StructOS обрабатывает выбранный файл и готовит его страницу анализа.', deleteDocument: 'Удалить', deleteDocumentTitle: 'Удалить документ?', deleteDocumentHint: 'Файл и его история версий будут удалены из этого объекта.', documentDeleted: 'Документ удалён'
 });
 Object.assign(copy.EN, {
@@ -315,13 +315,13 @@ Object.assign(copy.EN, {
 Object.assign(copy.KY, {
   residenceCity: 'Жашаган шаар', nearestMetro: 'Жакынкы метро', selectMetro: 'Метро станциясын жаза баштаңыз', noMetroMatches: 'Бул шаар үчүн метро станциялары табылган жок', fullYears: 'Толук жашы', contactPhone: 'Байланыш телефону', contactEmail: 'Байланыш email', messengerLinked: 'Мессенжер StructOS менен байланышканбы?', messengerMissingHint: 'Мыкты сунуштарды биринчилерден болуп алуу жана ишкердик активдүүлүктү жогорулатуу үчүн муну оңдоңуз.', activeMessengers: 'Активдүү мессенжерлер', maxMessenger: 'MAX', telegramMessenger: 'Telegram', whatsappMessenger: 'WhatsApp',
   preferredSchedule: 'Каалаган график', chooseWeekdays: 'Аптанын күндөрүн тандоо', anySchedule: 'Каалаган график', nightShifts: 'Түнкү сменалар', bestCallTime: 'Качан чалуу ыңгайлуу?', timeFrom: 'Башы', timeTo: 'Аягы', weekdayMon: 'Дш', weekdayTue: 'Шш', weekdayWed: 'Шр', weekdayThu: 'Бш', weekdayFri: 'Жм', weekdaySat: 'Иш', weekdaySun: 'Жк', scheduleDaysTitle: 'Каалаган иш күндөрү', scheduleDaysHint: 'Ыңгайлуу күндөрдүн баарын белгилеңиз.', done: 'Даяр',
-  professions: 'Кесиптер', professionDirectoryHint: 'Кесипти жаза баштап, курулуш маалымдамасынан тандаңыз.', selectProfession: 'Кесипти жаза баштаңыз', workExperience: 'Иш тажрыйбасы', experienceYears: 'Жыл', addProfession: 'Кесип кошуу', removeProfession: 'Кесипти өчүрүү', skills: 'Көндүмдөр', skillsHint: 'Мисалы: электр ПНР, аз ток ПНР, ширетүү.', skillPlaceholder: 'Көндүмдү жазыңыз', addSkill: 'Көндүм кошуу', removeSkill: 'Көндүмдү өчүрүү', duplicateSkill: 'Бул көндүм мурда кошулган',
+  professions: 'Кесиптер', professionDirectoryHint: 'Кесипти тандаңыз же адистикти тандоо үчүн «Тактоо» баскычын басыңыз. Ар бир кесип боюнча тажрыйбаңызды көрсөтүңүз.', selectProfession: 'Кесипти жаза баштаңыз', workExperience: 'Иш тажрыйбасы', experienceYears: 'Жыл', addProfession: 'Кесип кошуу', removeProfession: 'Кесипти өчүрүү', skills: 'Көндүмдөр', skillsHint: 'Мисалы: электр ПНР, аз ток ПНР, ширетүү.', skillPlaceholder: 'Көндүмдү жазыңыз', addSkill: 'Көндүм кошуу', removeSkill: 'Көндүмдү өчүрүү', duplicateSkill: 'Бул көндүм мурда кошулган',
   analyzeDocument: 'Талдоо', analyzingDocument: 'Документ талданууда', analyzingDocumentHint: 'StructOS тандалган файлды иштеп, талдоо барагын даярдап жатат.', deleteDocument: 'Өчүрүү', deleteDocumentTitle: 'Документ өчүрүлсүнбү?', deleteDocumentHint: 'Файл жана версиялар тарыхы бул объекттен өчүрүлөт.', documentDeleted: 'Документ өчүрүлдү'
 });
 Object.assign(copy.TJ, {
   residenceCity: 'Шаҳри истиқомат', nearestMetro: 'Метрои наздиктарин', selectMetro: 'Навиштани истгоҳи метроро оғоз кунед', noMetroMatches: 'Барои ин шаҳр истгоҳи метро ёфт нашуд', fullYears: 'Солҳои пурра', contactPhone: 'Телефони тамос', contactEmail: 'Email барои тамос', messengerLinked: 'Оё мессенҷер ба StructOS пайваст аст?', messengerMissingHint: 'Барои гирифтани беҳтарин пешниҳодҳо дар қатори аввал ва баланд кардани фаъолияти корӣ инро ислоҳ кунед.', activeMessengers: 'Мессенҷерҳои фаъол', maxMessenger: 'MAX', telegramMessenger: 'Telegram', whatsappMessenger: 'WhatsApp',
   preferredSchedule: 'Ҷадвали дилхоҳ', chooseWeekdays: 'Интихоби рӯзҳои ҳафта', anySchedule: 'Ҳар гуна ҷадвал', nightShifts: 'Бастҳои шабона', bestCallTime: 'Кай занг задан беҳтар аст?', timeFrom: 'Аз', timeTo: 'То', weekdayMon: 'Дш', weekdayTue: 'Сш', weekdayWed: 'Чш', weekdayThu: 'Пш', weekdayFri: 'Ҷм', weekdaySat: 'Шб', weekdaySun: 'Яш', scheduleDaysTitle: 'Рӯзҳои кори дилхоҳ', scheduleDaysHint: 'Ҳамаи рӯзҳои мувофиқро интихоб кунед.', done: 'Тайёр',
-  professions: 'Касбҳо', professionDirectoryHint: 'Касбро навишта, аз феҳристи сохтмон интихоб кунед.', selectProfession: 'Навиштани касбро оғоз кунед', workExperience: 'Таҷрибаи корӣ', experienceYears: 'Сол', addProfession: 'Иловаи касб', removeProfession: 'Нест кардани касб', skills: 'Малакаҳо', skillsHint: 'Масалан: ПНР барқ, ПНР ҷараёни паст, кафшер.', skillPlaceholder: 'Малакаро нависед', addSkill: 'Иловаи малака', removeSkill: 'Нест кардани малака', duplicateSkill: 'Ин малака аллакай илова шудааст',
+  professions: 'Касбҳо', professionDirectoryHint: 'Касбро интихоб кунед ё барои интихоби ихтисос «Дақиқтар»-ро пахш кунед. Барои ҳар касб собиқаи кориро нависед.', selectProfession: 'Навиштани касбро оғоз кунед', workExperience: 'Таҷрибаи корӣ', experienceYears: 'Сол', addProfession: 'Иловаи касб', removeProfession: 'Нест кардани касб', skills: 'Малакаҳо', skillsHint: 'Масалан: ПНР барқ, ПНР ҷараёни паст, кафшер.', skillPlaceholder: 'Малакаро нависед', addSkill: 'Иловаи малака', removeSkill: 'Нест кардани малака', duplicateSkill: 'Ин малака аллакай илова шудааст',
   analyzeDocument: 'Таҳлил кардан', analyzingDocument: 'Ҳуҷҷат таҳлил мешавад', analyzingDocumentHint: 'StructOS файли интихобшударо коркард ва саҳифаи таҳлилро омода мекунад.', deleteDocument: 'Нест кардан', deleteDocumentTitle: 'Ҳуҷҷат нест карда шавад?', deleteDocumentHint: 'Файл ва таърихи версияҳои он аз объект нест мешаванд.', documentDeleted: 'Ҳуҷҷат нест шуд'
 });
 
@@ -329,13 +329,13 @@ Object.assign(copy.RU, {
   connections: 'Привязать к StructOS', connectionsHint: 'Подключите сети и контакты к одному профилю StructOS.', personalDataMirrorHint: 'Это единые личные данные: изменения здесь сразу сохраняются и отображаются в Паспорте строителя.', notSpecified: 'Не указано', editPersonalData: 'Изменить личные данные', contactAndLocation: 'Контакты и место проживания', professionalData: 'Профессиональные данные',
   accountReward: '+150 бонусов', rewardOnce: 'Можно получить один раз', linkAccount: 'Привязать', linkedAccount: 'Привязано', accountLinked: 'Аккаунт привязан. +150 бонусов начислено.', accountAlreadyLinked: 'Этот аккаунт уже привязан, повторный бонус не начисляется.', accountLinkReward: 'Привязка аккаунта к StructOS', testConnectionTitle: 'Привязка к StructOS', testConnectionHint: 'В тестовом аккаунте подключение подтверждается внутри StructOS. Проверка через сервис будет добавлена при запуске интеграции.', confirmTestConnection: 'Подтвердить привязку', missingConnectionData: 'Сначала укажите эти данные в блоке «Личные данные».', fillPersonalData: 'Заполнить личные данные', mergeAccounts: 'Объединить аккаунты', mergeAccountsHint: 'Здесь можно будет объединить несколько учётных записей StructOS без потери проектов и бонусов.', inDevelopment: 'В разработке', linkedCount: 'Привязано', availableAccountBonus: 'Доступно за все привязки',
   yandexAccount: 'Яндекс', vkAccount: 'ВК', telegramAccount: 'Telegram', whatsappAccount: 'WhatsApp', maxAccount: 'MAX', phoneAccount: 'Телефон', emailAccount: 'Email',
-  professions: 'Профессии', professionDirectoryHint: 'Введите профессию, специализацию или систему. В справочнике 450 строительных профессий и сочетаний, включая все основные направления слаботочных систем.'
+  professions: 'Профессии', professionDirectoryHint: 'Выберите профессию или нажмите «Уточнить» для выбора специализации. Например, «Прораб» или «Прораб электромонтажников». Для каждой можно указать свой стаж.'
 });
 Object.assign(copy.EN, {
   connections: 'Link to StructOS', connectionsHint: 'Connect networks and contact methods to one StructOS profile.', personalDataMirrorHint: 'This is shared personal data: changes save immediately and appear in the Builder Passport.', notSpecified: 'Not specified', editPersonalData: 'Edit personal data', contactAndLocation: 'Contacts and residence', professionalData: 'Professional data',
   accountReward: '+150 bonuses', rewardOnce: 'Available once', linkAccount: 'Link', linkedAccount: 'Linked', accountLinked: 'Account linked. +150 bonuses credited.', accountAlreadyLinked: 'This account is already linked; no repeat bonus is awarded.', accountLinkReward: 'Account linked to StructOS', testConnectionTitle: 'Link to StructOS', testConnectionHint: 'In the test account, linking is confirmed inside StructOS. Provider verification will be added with the integration launch.', confirmTestConnection: 'Confirm linking', missingConnectionData: 'Add this information in Personal data first.', fillPersonalData: 'Fill personal data', mergeAccounts: 'Merge accounts', mergeAccountsHint: 'This will merge several StructOS accounts without losing projects or bonuses.', inDevelopment: 'In development', linkedCount: 'Linked', availableAccountBonus: 'Available for all links',
   yandexAccount: 'Yandex', vkAccount: 'VK', telegramAccount: 'Telegram', whatsappAccount: 'WhatsApp', maxAccount: 'MAX', phoneAccount: 'Phone', emailAccount: 'Email',
-  professions: 'Professions', professionDirectoryHint: 'Type a trade, specialty, or system. The directory contains 450 construction roles and combinations, including the main low-voltage disciplines.'
+  professions: 'Professions', professionDirectoryHint: 'Choose a role or select “Refine” for a specialty. Add experience separately for each role.'
 });
 Object.assign(copy.KY, { connections: 'StructOS менен байланыштыруу', connectionsHint: 'Тармактарды жана байланыштарды бир StructOS профилине кошуңуз.', notSpecified: 'Көрсөтүлгөн эмес', editPersonalData: 'Жеке маалыматтарды өзгөртүү', accountReward: '+150 бонус', rewardOnce: 'Бир жолу гана', linkAccount: 'Байлоо', linkedAccount: 'Байланган', mergeAccounts: 'Аккаунттарды бириктирүү', inDevelopment: 'Иштелип жатат' });
 Object.assign(copy.TJ, { connections: 'Пайваст кардан ба StructOS', connectionsHint: 'Шабакаҳо ва тамосҳоро ба як профили StructOS пайваст кунед.', notSpecified: 'Нишон дода нашудааст', editPersonalData: 'Тағйири маълумоти шахсӣ', accountReward: '+150 бонус', rewardOnce: 'Танҳо як бор', linkAccount: 'Пайваст кардан', linkedAccount: 'Пайваст шуд', mergeAccounts: 'Якҷо кардани аккаунтҳо', inDevelopment: 'Дар таҳия' });
@@ -2356,7 +2356,6 @@ function smartSelectOptions(control) {
     const cityKey = metroCityByValue(control.dataset.smartCity);
     return (metroDirectory[cityKey] || []).map((station) => ({ value: station, keywords: metroStationSearchKeywords(station) }));
   }
-  if (kind === 'profession') return professions.map((profession) => ({ value: profession.ru, keywords: [profession.ru, profession.aliases] }));
   return [];
 }
 
@@ -2428,6 +2427,11 @@ function bindPassportSmartSelects(scope, onPersonChange = null) {
       queueIdentityAutosave();
       close();
     };
+
+    if (control.dataset.smartKind === 'profession') {
+      bindProfessionPicker({ input, list: optionsRoot, toggle, onSelect: commit, onCancel: () => close(true) });
+      return;
+    }
 
     const renderOptions = (showAll = false) => {
       const allOptions = smartSelectOptions(control);

@@ -1,4 +1,6 @@
-export const professions = [
+import { extendProfessions } from './construction-specialties.js';
+
+const originalTrades = [
   ['Архитектор', 'architect mimar meimar'],
   ['Главный архитектор проекта', 'chief architect gap'],
   ['Главный инженер проекта', 'chief project engineer gip'],
@@ -469,7 +471,7 @@ export const professions = [
   ['Рабочий по комплексному обслуживанию зданий', 'building maintenance worker'],
   ['Уборщик строительного объекта', 'construction site cleaner'],
   ['Охранник строительного объекта', 'construction site security guard']
-].map(([ru, aliases]) => ({ ru, aliases }));
+];
 
 const keyboardMap = Object.freeze({ q: 'й', w: 'ц', e: 'у', r: 'к', t: 'е', y: 'н', u: 'г', i: 'ш', o: 'щ', p: 'з', '[': 'х', ']': 'ъ', a: 'ф', s: 'ы', d: 'в', f: 'а', g: 'п', h: 'р', j: 'о', k: 'л', l: 'д', ';': 'ж', "'": 'э', z: 'я', x: 'ч', c: 'с', v: 'м', b: 'и', n: 'т', m: 'ь', ',': 'б', '.': 'ю' });
 
@@ -503,32 +505,146 @@ function boundedDistance(left, right, limit) {
   return previous[right.length];
 }
 
-function professionScore(profession, query) {
-  const queryForms = searchForms(query);
-  if (!queryForms.length) return 0;
-  const candidates = searchForms(`${profession.ru} ${profession.aliases}`);
-  let best = -1;
-  queryForms.forEach((queryForm) => candidates.forEach((candidate) => {
-    const queryTokens = queryForm.split(' ');
-    const candidateTokens = candidate.split(' ');
-    let score = -1;
-    if (candidate === queryForm) score = 0;
-    else if (candidate.startsWith(queryForm)) score = 1;
-    else if (queryTokens.every((queryToken) => candidateTokens.some((token) => {
-      if (token.startsWith(queryToken) || queryToken.startsWith(token)) return true;
-      const minimumLength = Math.min(token.length, queryToken.length);
-      if (minimumLength < 6) return false;
-      let common = 0;
-      while (common < minimumLength && token[common] === queryToken[common]) common += 1;
-      return common >= Math.max(5, Math.floor(minimumLength * .68));
-    }))) score = 2;
-    else if (candidate.includes(queryForm)) score = 3;
-    else if (queryTokens.every((queryToken) => queryToken.length >= 4 && candidateTokens.some((token) => boundedDistance(token, queryToken, queryToken.length >= 8 ? 2 : 1) <= (queryToken.length >= 8 ? 2 : 1)))) score = 4;
-    if (score >= 0 && (best < 0 || score < best)) best = score;
-  }));
-  return best;
+const featured = [
+  'Прораб', 'Прораб отделочников', 'Прораб общестроительных работ', 'Прораб электромонтажников',
+  'Прораб монолитных работ', 'Прораб слаботочных систем', 'Прораб сантехнических работ',
+  'Бригадир', 'Мастер', 'Начальник участка', 'Руководитель проекта', 'Старший прораб',
+  'Инженер ПТО', 'Главный инженер', 'Главный инженер проекта', 'Начальник ПТО',
+  'Сметчик', 'Проектировщик', 'Архитектор', 'Инженер строительного контроля', 'Геодезист',
+  'Электромонтажник', 'Электрик', 'Слаботочник', 'Сантехник', 'Монтажник', 'Сварщик',
+  'Отделочник', 'Штукатур', 'Маляр', 'Плиточник', 'Каменщик', 'Бетонщик', 'Арматурщик',
+  'Кровельщик', 'Фасадчик', 'Плотник', 'Машинист', 'Снабженец', 'Разнорабочий'
+];
+
+function buildDirectory() {
+  const names = new Map();
+  function add(ru, aliases = '') {
+    const key = normalizeSearch(ru);
+    const existing = names.get(key);
+    if (existing) existing.aliases = (existing.aliases + ' ' + aliases).trim();
+    else names.set(key, { ru, aliases });
+  }
+  originalTrades.forEach(([name, aliases]) => add(name, aliases));
+  extendProfessions(add);
+  const collator = new Intl.Collator('ru', { numeric: true });
+  const result = Array.from(names.values()).sort((a, b) => collator.compare(a.ru, b.ru));
+  const order = new Map(featured.map((name, i) => [name, i]));
+  const alphabetical = result.length;
+  // A role can be chosen directly, or used to narrow the list to its specialties.
+  const byName = new Map(result.map(p => [p.ru, p]));
+  for (const { ru } of result) {
+    for (const { index } of ru.matchAll(/[ -]/g)) {
+      const parent = byName.get(ru.slice(0, index));
+      if (parent) parent.specialtyCount = (parent.specialtyCount || 0) + 1;
+    }
+  }
+  return result.sort((a, b) => (order.get(a.ru) ?? alphabetical) - (order.get(b.ru) ?? alphabetical));
+}
+
+export const professions = buildDirectory();
+
+// Reuse the index for all fields. The original Russian title is always saved.
+let index;
+function searchIndex() {
+  if (index) return index;
+  const vocabulary = new Set();
+  const rows = professions.map(profession => {
+    const title = normalizeSearch(profession.ru);
+    const words = title.split(' ');
+    const tokens = [...new Set([...words, ...normalizeSearch(profession.aliases).split(' ')].filter(Boolean))];
+    for (const token of tokens) vocabulary.add(token);
+    return { profession, title, words, tokens };
+  });
+  index = { rows, vocabulary };
+  return index;
+}
+
+function termMatch(token, word) {
+  if (token.startsWith(word)) return true;
+  if (word.length < 6 || token.length < 6 || token[0] !== word[0]) return false;
+  // Russian case endings, e.g. «фасадчики» and «фасадчиков».
+  const stem = word.replace(/(?:ами|ями|ому|ему|ого|его|ов|ев|ам|ям|ах|ях|ые|ых|ии|ая|ои|ом|ым|ие|а|ы|и|у|е|я|ю)$/, '');
+  return stem.length >= 5 && token.length <= stem.length + 3 && token.startsWith(stem);
+}
+
+export function specialtiesFor(parent) {
+  const role = professions.find(item => item.ru === parent);
+  if (!role) return [];
+  return [role, ...professions.filter(({ ru }) => ru.startsWith(parent + ' ') || ru.startsWith(parent + '-'))];
+}
+
+const commonTerms = new Map([
+  ['электрике', 'электромонтаж'], ['электрик', 'электромонтаж'], ['электрика', 'электромонтаж'], ['электрики', 'электромонтаж'], ['электриков', 'электромонтаж'],
+  ['слаботочка', 'слаботочн'], ['слаботочке', 'слаботочн'], ['отделка', 'отделоч'],
+  ['отделке', 'отделоч'], ['общестрой', 'общестроительн'], ['монолит', 'монолитн'],
+  ['сантехника', 'сантехни'], ['сантехнике', 'сантехни'], ['кровля', 'кровель'],
+  ['фасад', 'фасад'], ['сварка', 'свароч'], ['кирпич', 'каменн']
+]);
+
+function matchRank(row, form, words, corrections) {
+  if (row.title === form) return 0;
+  if (row.title.startsWith(form)) return 1;
+  let rank = 2;
+  for (const word of words) {
+    if (row.words.includes(word)) continue;
+    const common = commonTerms.get(word);
+    if (common && row.words.some(t => t.startsWith(common))) continue;
+    if (row.words.some(t => termMatch(t, word))) rank = Math.max(rank, 3);
+    else if (row.tokens.some(t => termMatch(t, word))) rank = Math.max(rank, 4);
+    else if (word.length >= 6 && row.tokens.some(t => t.includes(word))) rank = Math.max(rank, 5);
+    else if (corrections && row.tokens.some(t => corrections.get(word).has(t))) rank = 6;
+    else return -1;
+  }
+  // Keep the requested position above deputies, assistants and adjacent jobs.
+  if (!row.words[0].startsWith(words[0])) rank += 4;
+  return rank;
 }
 
 export function findProfessions(query, limit = 40) {
-  return professions.map((profession) => ({ profession, score: professionScore(profession, query) })).filter((entry) => entry.score >= 0).sort((left, right) => left.score - right.score || left.profession.ru.localeCompare(right.profession.ru, 'ru')).slice(0, limit).map((entry) => entry.profession);
+  const source = String(query || '').trim();
+  const expanded = source
+    .replace(/^инженер[ -]проектировщик\s+([а-яa-z0-9]{2,6})$/i, 'проектировщик $1')
+    .replace(/(^|\s)(гип|гап|рп|ну|нач)(?=\s|$)/gi,
+    (_, space, token) => space + ({ гип: 'главный инженер проекта', гап: 'главный архитектор проекта',
+      рп: 'руководитель проекта', ну: 'начальник участка', нач: 'начальник' })[token.toLowerCase()]);
+  const forms = searchForms(expanded);
+  if (expanded.startsWith('проектировщик ') && /^инженер[ -]/i.test(source)) forms.push(normalizeSearch(source));
+  if (!forms.length) return professions.slice(0, limit);
+  const { rows, vocabulary } = searchIndex();
+  const searches = forms.map(form => {
+    const words = form.split(' ').filter(token => !['по', 'и', 'на', 'для', 'в'].includes(token));
+    return { form, words: words.length ? words : [form] };
+  });
+  const matches = [];
+  function collect(corrections) {
+    for (const row of rows) {
+      let best = Infinity;
+      for (const { form, words } of searches) {
+        const rank = matchRank(row, form, words, corrections);
+        if (rank >= 0) best = Math.min(best, rank);
+        if (best === 0) break;
+      }
+      if (best !== Infinity) matches.push({ profession: row.profession, rank: best });
+    }
+  }
+  collect(null);
+  if (!matches.length) {
+    // Correct only unmatched queries. Compare once per distinct word, not per position.
+    const corrections = new Map();
+    for (const { words } of searches) {
+      for (const word of words) {
+        if (corrections.has(word)) continue;
+        const alternatives = new Set();
+        corrections.set(word, alternatives);
+        if (word.length < 4 || word.length > 32) continue;
+        const tolerance = word.length >= 9 ? 2 : 1;
+        for (const token of vocabulary) {
+          if (boundedDistance(token, word, tolerance) <= tolerance) alternatives.add(token);
+        }
+      }
+    }
+    collect(corrections);
+  }
+  return matches.sort((a, b) => a.rank - b.rank || (a.rank < 2 ? 0 : a.profession.ru.length - b.profession.ru.length))
+    .slice(0, limit).map(entry => entry.profession);
 }

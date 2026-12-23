@@ -1,4 +1,4 @@
-const CACHE_NAME = 'structos-offline-v124';
+const CACHE_NAME = 'structos-offline-v125';
 const CORE_PAGES = ['./', './dashboard.html', './passport.html', './login.html', './manifest.webmanifest'];
 const OPTIONAL_SOURCE_ASSETS = [
   './dashboard.js',
@@ -17,6 +17,9 @@ const OPTIONAL_SOURCE_ASSETS = [
   './offline-sync.js',
   './auth-config.js',
   './professions.js',
+  './construction-specialties.js',
+  './profession-picker.js',
+  './profession-picker.css',
   './metro-directory.js',
   './assets/structos-building-mark.svg',
   './assets/favicon-192.png',
